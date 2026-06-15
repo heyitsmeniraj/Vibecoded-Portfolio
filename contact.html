@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Ukiyo Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+        }
+        
+        /* Floating Atmospheric Backgrounds */
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            z-index: -1;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+        .orb-1 { width: 40vw; height: 40vw; background: #ffffff; top: 10%; left: -10%; }
+        .orb-2 { width: 30vw; height: 30vw; background: #71717a; bottom: 20%; right: -5%; animation-delay: -10s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, 100px) scale(1.1); }
+            100% { transform: translate(-50px, 50px) scale(0.9); }
+        }
+
+        /* Scroll Reveal Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .lang-transition {
+            transition: opacity 0.3s ease;
+        }
+
+        /* Form Autocomplete Styling Fix for Dark Mode */
+        input:-webkit-autofill,
+        textarea:-webkit-autofill {
+            -webkit-box-shadow: 0 0 0 30px #0a0a0a inset !important;
+            -webkit-text-fill-color: #f5f5f5 !important;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen overflow-x-hidden selection:bg-white selection:text-black flex flex-col">
+    
+    <div class="floating-orb orb-1 fixed"></div>
+    <div class="floating-orb orb-2 fixed"></div>
+
+    <nav class="fixed w-full z-50 flex justify-between items-center px-6 md:px-12 py-6 bg-[#0a0a0a]/70 backdrop-blur-md border-b border-white/5 transition-all">
+        <a href="index.html" class="flex items-center gap-3 hover:opacity-70 transition duration-300">
+    <!-- 📸 Replace 'logo.png' with your actual logo file name -->
+    <img src="assets/logo.png" alt="Ukiyo Digital Logo" class="h-8 w-auto object-contain">
+    
+    <!-- Optional: Keep the text next to the logo. Delete this <span> line if you only want the image -->
+    <span class="text-xl tracking-[0.2em] font-semibold hidden sm:block">UKIYO</span>
+</a>
+        <div class="flex gap-6 md:gap-10 items-center text-sm tracking-wide font-light">
+            <a href="index.html#about" class="hover:text-gray-400 transition hidden md:block lang-transition" data-i18n="navAbout">About</a>
+            <a href="work.html" class="hover:text-gray-400 transition hidden md:block lang-transition" data-i18n="navServices">Services</a>
+            <a href="contact.html" class="text-white border-b border-white pb-1 hidden md:block lang-transition" data-i18n="navContact">Contact</a>
+            
+            <button onclick="toggleLanguage()" class="group relative px-4 py-1.5 border border-white/20 rounded-full hover:bg-white hover:text-black transition duration-300">
+                <span id="lang-btn-text" class="text-xs font-semibold tracking-wider">日本語</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="flex-grow flex flex-col justify-center pt-32 pb-20">
+        <section class="px-6 md:px-12 max-w-3xl mx-auto w-full text-center">
+            <h1 class="text-4xl md:text-6xl font-light tracking-tighter mb-6 fade-in lang-transition" data-i18n="contactTitle">Get in Touch</h1>
+            <p class="text-zinc-400 font-light mb-16 fade-in lang-transition text-lg" data-i18n="contactText" style="transition-delay: 150ms;">
+                Ready to capture your fleeting moment? Let's build something beautiful.
+            </p>
+            
+            <form action="https://formspree.io/f/xvznvwzk" method="POST" class="space-y-10 text-left fade-in" style="transition-delay: 300ms;">
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div class="relative">
+                        <input type="text" name="name" id="name" required class="peer w-full bg-transparent border-b border-white/20 px-0 py-3 text-f5f5f5 focus:outline-none focus:border-white transition placeholder-transparent lang-transition" data-i18n="contactName" placeholder="Name">
+                        <label for="name" class="absolute left-0 -top-3.5 text-xs text-zinc-500 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-zinc-600 peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-zinc-400 lang-transition" data-i18n="contactName">Name</label>
+                    </div>
+                    
+                    <div class="relative">
+                        <input type="email" name="email" id="email" required class="peer w-full bg-transparent border-b border-white/20 px-0 py-3 text-f5f5f5 focus:outline-none focus:border-white transition placeholder-transparent lang-transition" data-i18n="contactEmail" placeholder="Email">
+                        <label for="email" class="absolute left-0 -top-3.5 text-xs text-zinc-500 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-zinc-600 peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-zinc-400 lang-transition" data-i18n="contactEmail">Email</label>
+                    </div>
+                </div>
+                
+                <div class="relative mt-10">
+                    <textarea name="message" id="message" rows="4" required class="peer w-full bg-transparent border-b border-white/20 px-0 py-3 text-f5f5f5 focus:outline-none focus:border-white transition placeholder-transparent resize-none lang-transition" data-i18n="contactMessage" placeholder="Message"></textarea>
+                    <label for="message" class="absolute left-0 -top-3.5 text-xs text-zinc-500 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-zinc-600 peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-zinc-400 lang-transition" data-i18n="contactMessage">Project Details...</label>
+                </div>
+                
+                <div class="text-center md:text-left mt-8">
+                    <button type="submit" class="w-full md:w-auto px-12 py-4 bg-white text-black text-sm tracking-widest font-semibold hover:bg-zinc-200 hover:scale-[1.02] transition-all duration-300 lang-transition" data-i18n="contactSend">
+                        SEND MESSAGE
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="py-8 text-center border-t border-white/10 text-zinc-600 text-sm font-light">
+        <p class="lang-transition" data-i18n="footerText">© 2026 Ukiyo Digital. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 1. Bilingual Translation Dictionary
+        const translations = {
+            en: {
+                navAbout: "About",
+                navServices: "Services",
+                navContact: "Contact",
+                contactTitle: "Get in Touch",
+                contactText: "Ready to capture your fleeting moment? Let's build something beautiful.",
+                contactName: "Name",
+                contactEmail: "Email",
+                contactMessage: "Project Details...",
+                contactSend: "SEND MESSAGE",
+                footerText: "© 2026 Ukiyo Digital. All rights reserved."
+            },
+            jp: {
+                navAbout: "概要",
+                navServices: "サービス",
+                navContact: "お問い合わせ",
+                contactTitle: "お問い合わせ",
+                contactText: "あなたの「一瞬」を形にする準備はできましたか？美しいものを共に創り上げましょう。",
+                contactName: "お名前",
+                contactEmail: "メールアドレス",
+                contactMessage: "プロジェクトの詳細...",
+                contactSend: "メッセージを送信",
+                footerText: "© 2026 Ukiyo Digital. 無断複写・転載を禁じます。"
+            }
+        };
+
+        let currentLang = 'en';
+
+        // 2. Language Toggle Function
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'jp' : 'en';
+            document.documentElement.lang = currentLang;
+            
+            document.getElementById('lang-btn-text').textContent = currentLang === 'en' ? '日本語' : 'ENG';
+            
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                el.style.opacity = '0';
+                
+                setTimeout(() => {
+                    const key = el.getAttribute('data-i18n');
+                    if (translations[currentLang][key]) {
+                        // Check if it's an input/textarea to swap the placeholder
+                        if(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                            el.placeholder = translations[currentLang][key];
+                        } 
+                        // Update text content (handles the floating labels and buttons)
+                        if(el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA') {
+                            el.textContent = translations[currentLang][key];
+                        }
+                    }
+                    el.style.opacity = '1';
+                }, 300);
+            });
+        }
+
+        // 3. Scroll Reveal Animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
