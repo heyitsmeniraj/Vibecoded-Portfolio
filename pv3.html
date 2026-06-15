@@ -23,15 +23,45 @@
     
     <div class="floating-orb orb-1 fixed"></div>
 
-    <nav class="fixed w-full z-50 flex justify-between items-center px-6 md:px-12 py-6 bg-[#0a0a0a]/80 backdrop-blur-md border-b border-white/5 transition-all">
-        <a href="work.html" class="text-sm tracking-[0.2em] font-semibold hover:text-gray-400 transition flex items-center gap-2 lang-transition" data-i18n="navBack">
-            ← BACK TO SERVICES
+    <!-- Navigation (Updated with Mobile Menu) -->
+    <nav class="fixed w-full z-50 flex justify-between items-center px-6 md:px-12 py-6 bg-[#0a0a0a]/70 backdrop-blur-md border-b border-white/5 transition-all">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3 hover:opacity-70 transition duration-300 z-50">
+            <img src="assets/logo.png" alt="Ukiyo Digital Logo" class="h-8 w-auto object-contain">
+            <span class="text-xl tracking-[0.2em] font-semibold hidden sm:block">UKIYO</span>
         </a>
         
-        <button onclick="toggleLanguage()" class="px-4 py-1.5 border border-white/20 rounded-full hover:bg-white hover:text-black transition duration-300">
-            <span id="lang-btn-text" class="text-xs font-semibold tracking-wider">日本語</span>
+        <!-- Desktop Menu (Hidden on Mobile) -->
+        <div class="hidden md:flex gap-10 items-center text-sm tracking-wide font-light">
+            <a href="about.html" class="hover:text-gray-400 transition lang-transition" data-i18n="navAbout">About</a>
+            <a href="work.html" class="hover:text-gray-400 transition lang-transition" data-i18n="navServices">Services</a>
+            <a href="contact.html" class="hover:text-gray-400 transition lang-transition" data-i18n="navContact">Contact</a>
+            
+            <!-- Language Toggle (Desktop) -->
+            <button onclick="toggleLanguage()" class="group relative px-4 py-1.5 border border-white/20 rounded-full hover:bg-white hover:text-black transition duration-300">
+                <span class="lang-btn-text text-xs font-semibold tracking-wider">日本語</span>
+            </button>
+        </div>
+
+        <!-- Hamburger Button (Visible only on Mobile) -->
+        <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none z-50 transition-transform duration-300">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
         </button>
     </nav>
+
+    <!-- Fullscreen Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-[#0a0a0a]/95 backdrop-blur-2xl z-40 flex flex-col items-center justify-center gap-8 opacity-0 pointer-events-none transition-opacity duration-300">
+        <a href="about.html" class="text-3xl tracking-widest font-light hover:text-gray-400 transition lang-transition" data-i18n="navAbout">About</a>
+        <a href="work.html" class="text-3xl tracking-widest font-light hover:text-gray-400 transition lang-transition" data-i18n="navServices">Services</a>
+        <a href="contact.html" class="text-3xl tracking-widest font-light hover:text-gray-400 transition lang-transition" data-i18n="navContact">Contact</a>
+        
+        <!-- Language Toggle (Mobile) -->
+        <button onclick="toggleLanguage()" class="mt-8 px-8 py-3 border border-white/20 rounded-full hover:bg-white hover:text-black transition duration-300">
+            <span class="lang-btn-text text-sm font-semibold tracking-wider">日本語</span>
+        </button>
+    </div>
 
     <section class="pt-40 pb-12 px-6 md:px-12 max-w-4xl mx-auto text-center fade-in">
         <h1 class="text-4xl md:text-6xl font-light mb-8 lang-transition" data-i18n="projectTitle">Powerbank Product Render</h1>
@@ -79,6 +109,9 @@
                 footerText: "© 2026 Ukiyo Digital. All rights reserved."
             },
             jp: {
+                navAbout: "概要",
+                navServices: "サービス",
+                navContact: "お問い合わせ",
                 navBack: "← サービス一覧に戻る",
                 projectTitle: "モバイルバッテリーの製品レンダリング画像",
                 projectDesc: "ドラマチックなライティングとフォトリアルな質感を施した、モバイルバッテリーの製品レンダリングを作成してください。",
@@ -95,7 +128,10 @@
         function toggleLanguage() {
             currentLang = currentLang === 'en' ? 'jp' : 'en';
             document.documentElement.lang = currentLang;
-            document.getElementById('lang-btn-text').textContent = currentLang === 'en' ? '日本語' : 'ENG';
+            // Updates all language buttons (desktop and mobile)
+            document.querySelectorAll('.lang-btn-text').forEach(btn => {
+                btn.textContent = currentLang === 'en' ? '日本語' : 'ENG';
+            });
             
             const elements = document.querySelectorAll('[data-i18n]');
             elements.forEach(el => {
@@ -119,6 +155,27 @@
         }, { threshold: 0.1 });
 
         document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        // Mobile Menu Toggle Logic
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        let isMenuOpen = false;
+
+        mobileBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                // Open menu
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+                // Change icon to 'X'
+                mobileBtn.innerHTML = '<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M6 18L18 6M6 6l12 12"></path></svg>';
+            } else {
+                // Close menu
+                mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                // Change icon back to hamburger
+                mobileBtn.innerHTML = '<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 6h16M4 12h16M4 18h16"></path></svg>';
+            }
+        });
     </script>
 </body>
 </html>
