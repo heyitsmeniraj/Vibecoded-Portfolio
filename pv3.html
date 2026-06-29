@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
@@ -126,10 +126,32 @@
             }
         };
 
-        let currentLang = 'en';
+        let currentLang = localStorage.getItem('preferredLang') || 'en';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (currentLang === 'jp') {
+                document.documentElement.lang = 'jp';
+                document.querySelectorAll('.lang-btn-text').forEach(btn => {
+                    btn.textContent = 'ENG';
+                });
+                const elements = document.querySelectorAll('[data-i18n]');
+                elements.forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (translations['jp'][key]) {
+                        if(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                            el.placeholder = translations['jp'][key];
+                        }
+                        if(el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA') {
+                            el.textContent = translations['jp'][key];
+                        }
+                    }
+                });
+            }
+        });
 
         function toggleLanguage() {
             currentLang = currentLang === 'en' ? 'jp' : 'en';
+            localStorage.setItem('preferredLang', currentLang);
             document.documentElement.lang = currentLang;
             // Updates all language buttons (desktop and mobile)
             document.querySelectorAll('.lang-btn-text').forEach(btn => {
