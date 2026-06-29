@@ -1,0 +1,218 @@
+[
+  {
+    "id": "pv1",
+    "category": "product-visualization",
+    "image": "/assets/productrenders/env-1.jpg",
+    "nextProjectLink": "/work/environment-design",
+    "translations": {
+      "en": {
+        "projectTitle": "Ring Concept",
+        "projectDesc": "Concept product render exploring geometric patterns interacting with light to make interesting highlights and shadow visuals.",
+        "softwareTitle": "SOFTWARE & TOOLS",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "YOU MAY ALSO LIKE",
+        "nextProject": "Environment Design →"
+      },
+      "jp": {
+        "projectTitle": "指輪コンセプト",
+        "projectDesc": "光と相互作用して興味深いハイライトや影の視覚効果を生み出す、幾何学模様を取り入れたコンセプト製品のレンダリング。",
+        "softwareTitle": "使用ソフトウェア・ツール",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "こちらもおすすめ",
+        "nextProject": "環境デザイン →"
+      }
+    }
+  },
+  {
+    "id": "pv2",
+    "category": "product-visualization",
+    "image": "/assets/productrenders/env-2.jpg",
+    "nextProjectLink": "/work/environment-design",
+    "translations": {
+      "en": {
+        "projectTitle": "Glass Product Render",
+        "projectDesc": "Experimenting with realistic glass shaders and shadow caustics.",
+        "softwareTitle": "SOFTWARE & TOOLS",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "YOU MAY ALSO LIKE",
+        "nextProject": "Environment Design →"
+      },
+      "jp": {
+        "projectTitle": "ガラス商品レンダー",
+        "projectDesc": "リアルなガラスのシェーダーと影のコースティクスを試しています。",
+        "softwareTitle": "使用ソフトウェア・ツール",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "こちらもおすすめ",
+        "nextProject": "環境デザイン →"
+      }
+    }
+  },
+  {
+    "id": "pv3",
+    "category": "product-visualization",
+    "image": "/assets/productrenders/env-3.png",
+    "nextProjectLink": "/work/environment-design",
+    "translations": {
+      "en": {
+        "projectTitle": "Powerbank Product Render",
+        "projectDesc": "Make a product render of a powerbank, with dramatic lighting and photo realistic textures",
+        "softwareTitle": "SOFTWARE & TOOLS",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "YOU MAY ALSO LIKE",
+        "nextProject": "Environment Design →"
+      },
+      "jp": {
+        "projectTitle": "モバイルバッテリーの製品レンダリング画像",
+        "projectDesc": "ドラマチックなライティングとフォトリアルな質感を施した、モバイルバッテリーの製品レンダリングを作成してください。",
+        "softwareTitle": "使用ソフトウェア・ツール",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "こちらもおすすめ",
+        "nextProject": "環境デザイン →"
+      }
+    }
+  },
+  {
+    "id": "pv4",
+    "category": "product-visualization",
+    "image": "/assets/productrenders/env-4.jpg",
+    "nextProjectLink": "/work/environment-design",
+    "translations": {
+      "en": {
+        "projectTitle": "Perfume Bottle",
+        "projectDesc": "Perfume Bottle Render designed to use of natural ingredients in the making of the perfume",
+        "softwareTitle": "SOFTWARE & TOOLS",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "YOU MAY ALSO LIKE",
+        "nextProject": "Environment Design →"
+      },
+      "jp": {
+        "projectTitle": "香水瓶",
+        "projectDesc": "天然成分を使用して製造される香水をイメージした、香水ボトルのレンダリング画像。",
+        "softwareTitle": "使用ソフトウェア・ツール",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "こちらもおすすめ",
+        "nextProject": "環境デザイン →"
+      }
+    }
+  },
+  {
+    "id": "pv5",
+    "category": "product-visualization",
+    "image": "/assets/productrenders/env-5.jpg",
+    "nextProjectLink": "/work/environment-design",
+    "translations": {
+      "en": {
+        "projectTitle": "Cherry Blossom GT3RS",
+        "projectDesc": "Still render showcasing a unique aesthetic render of a Porsche GT3RS",
+        "softwareTitle": "SOFTWARE & TOOLS",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "YOU MAY ALSO LIKE",
+        "nextProject": "Environment Design →"
+      },
+      "jp": {
+        "projectTitle": "桜GT3RS",
+        "projectDesc": "ポルシェGT3RSの独特な美学を表現した静止画レンダリング",
+        "softwareTitle": "使用ソフトウェア・ツール",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "こちらもおすすめ",
+        "nextProject": "環境デザイン →"
+      }
+    }
+  },
+  {
+    "id": "ed1",
+    "category": "environment-design",
+    "image": "/assets/environmentrenders/env-1.jpg",
+    "nextProjectLink": "/work/product-visualization",
+    "translations": {
+      "en": {
+        "projectTitle": "Ukiyo",
+        "projectDesc": "A conceptual environment set in a dystopian universe where the only way to survive is in fully enclosed cities in the sky. the design contrasts between the soft clouds and the rolling hills with the sharp and mechanical floating metropolis in the sky.",
+        "softwareTitle": "SOFTWARE & TOOLS",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "YOU MAY ALSO LIKE",
+        "nextProject": "Product Visualization →"
+      },
+      "jp": {
+        "projectTitle": "浮世",
+        "projectDesc": "生存の唯一の手段が空に浮かぶ完全密閉型の都市に限られた、ディストピア的な世界を舞台にした環境デザインです。柔らかな雲やなだらかな丘陵地帯と、空に浮かぶ鋭角的かつ機械的な巨大都市との対比が特徴となっています。",
+        "softwareTitle": "使用ソフトウェア・ツール",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "こちらもおすすめ",
+        "nextProject": "製品ビジュアライゼーション →"
+      }
+    }
+  },
+  {
+    "id": "ed2",
+    "category": "environment-design",
+    "image": "/assets/environmentrenders/env-2.png",
+    "nextProjectLink": "/work/product-visualization",
+    "translations": {
+      "en": {
+        "projectTitle": "Haruzakura",
+        "projectDesc": "An exploration of cinematic environment design and natural framing. Haruzakura demonstrates our capability to build deeply atmospheric, story-driven digital worlds. this piece highlights our studio's focus on composition, delicate volumetric mist, and evocative golden-hour lighting.",
+        "softwareTitle": "SOFTWARE & TOOLS",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "YOU MAY ALSO LIKE",
+        "nextProject": "Product Visualization →"
+      },
+      "jp": {
+        "projectTitle": "春桜",
+        "projectDesc": "本作は、映画的な環境デザインと自然なフレーミングを探求したものです。「Haruzakura（春桜）」は、物語性を帯びた、情緒あふれるデジタル世界を構築する当スタジオの技術力を体現しています。構図へのこだわり、繊細なボリュメトリック・ミスト（空間の霧）、そして「ゴールデンアワー」特有の情感豊かな光の表現が、本作の大きな見どころとなっています。",
+        "softwareTitle": "使用ソフトウェア・ツール",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "こちらもおすすめ",
+        "nextProject": "製品ビジュアライゼーション →"
+      }
+    }
+  },
+  {
+    "id": "ed3",
+    "category": "environment-design",
+    "image": "/assets/environmentrenders/env-3.jpg",
+    "nextProjectLink": "/work/product-visualization",
+    "translations": {
+      "en": {
+        "projectTitle": "Remembrance",
+        "projectDesc": "An exploration of emotional, cinematic storytelling through minimalist environment design. remembrance captures a powerful, quiet narrative, utilizing a striking golden-hour backlight to silhouette a lone character standing before a weathered headstone. This piece demonstrates our studio's capacity to evoke deep atmosphere and mood, using soft lens bloom, a warm, nostalgic color palette, and hyper-realistic foliage scattering to ground a stylized character in a living world.",
+        "softwareTitle": "SOFTWARE & TOOLS",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "YOU MAY ALSO LIKE",
+        "nextProject": "Product Visualization →"
+      },
+      "jp": {
+        "projectTitle": "追憶",
+        "projectDesc": "ミニマルな環境デザインを通じ、感情に訴えかける映画的なストーリーテリングを追求した作品です。「Remembrance（追憶）」は、風化した墓石の前に佇む孤独な人物を、印象的な「ゴールデンアワー」の逆光でシルエットとして描き出し、力強くも静謐な物語を表現しています。柔らかなレンズブルームや温かみのあるノスタルジックな色調、そして超写実的な植生の配置といった手法を駆使し、様式化されたキャラクターを「生きた世界」に自然に溶け込ませることで、深い雰囲気や情緒を醸し出す当スタジオの表現力を示しています。",
+        "softwareTitle": "使用ソフトウェア・ツール",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "こちらもおすすめ",
+        "nextProject": "製品ビジュアライゼーション →"
+      }
+    }
+  },
+  {
+    "id": "ed4",
+    "category": "environment-design",
+    "image": "/assets/environmentrenders/env-4.png",
+    "nextProjectLink": "/work/product-visualization",
+    "translations": {
+      "en": {
+        "projectTitle": "Your name",
+        "projectDesc": "A passion project dedicated to translating anime cinematography into a fully realized 3D environment.  is a meticulous 3D recreation of the iconic, breathtaking crater scene from Makoto Shinkai's animated masterpiece, Your Name. This piece focuses on capturing the film's signature vibrant color palette, translating its hand-drawn environmental scale into a digital 3D space, and evoking the same sense of wonder found in the original film layout.",
+        "softwareTitle": "SOFTWARE & TOOLS",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "YOU MAY ALSO LIKE",
+        "nextProject": "Product Visualization →"
+      },
+      "jp": {
+        "projectTitle": "君の名は",
+        "projectDesc": "アニメの映像美を本格的な3D空間として再現することに情熱を注いだプロジェクトです。新海誠監督の傑作アニメ映画『君の名は。』に登場する、あの印象的で息をのむようなクレーターのシーンを、緻密な3Dで再現しました。本作では、映画特有の鮮やかな色彩を捉えること、手描きで描かれた背景のスケール感をデジタル3D空間へと落とし込むこと、そして原作の構図が持つあの感動や驚きを呼び起こすことに重点を置いています。",
+        "softwareTitle": "使用ソフトウェア・ツール",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "こちらもおすすめ",
+        "nextProject": "製品ビジュアライゼーション →"
+      }
+    }
+  }
+]
