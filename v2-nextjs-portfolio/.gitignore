@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+src/app/admin
+src/app/api/projects
+src/components/AdminProjectForm.tsx
