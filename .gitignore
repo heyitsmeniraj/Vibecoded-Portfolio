@@ -3,3 +3,7 @@
 
 # Ignore zip files
 *.zip
+
+# Ignore external project folders
+water-pet/
+UkiyoDigital/
