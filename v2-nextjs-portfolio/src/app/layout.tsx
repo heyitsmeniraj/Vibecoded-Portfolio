@@ -12,6 +12,9 @@ const notoSansJp = Noto_Sans_JP({ subsets: ["latin"], weight: ['300', '400', '60
 export const metadata: Metadata = {
   title: "Ukiyo Digital",
   description: "Capturing the beauty of a fleeting moment in digital realities.",
+  icons: {
+    icon: "/assets/logo.png",
+  }
 };
 
 export default function RootLayout({
