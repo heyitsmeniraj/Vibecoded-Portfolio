@@ -1,0 +1,47 @@
+{
+  "core": {
+    "home": {
+      "en": {
+        "heroSubtitle": "In Japanese art, Ukiyo refers to the 'floating world'—the beauty of a fleeting moment. At Ukiyo Digital, we capture those moments.",
+        "ctaServices": "VIEW OUR WORK",
+        "galleryTitle": "SELECTED RENDERS",
+        "galleryLink": "View All →"
+      },
+      "jp": {
+        "heroSubtitle": "日本美術において「浮世」とは「儚い世界」、つまり一瞬の美しさを意味します。Ukiyo Digitalでは、その瞬間をデジタルで表現します。",
+        "ctaServices": "制作実績を見る",
+        "galleryTitle": "厳選されたレンダリング",
+        "galleryLink": "すべて見る →"
+      }
+    },
+    "work": {
+      "en": {
+        "pageTitle": "Our Services",
+        "pageSubtitle": "Premium 3D environment design and product rendering."
+      },
+      "jp": {
+        "pageTitle": "サービス内容",
+        "pageSubtitle": "高品質な3D環境デザインおよび製品レンダリング。"
+      }
+    }
+  },
+  "custom": [
+    {
+      "slug": "studio-story",
+      "translations": {
+        "en": {
+          "title": "Studio Story & Philosophy",
+          "subtitle": "Crafting digital experiences with precision and passion.",
+          "content": "Ukiyo Digital was founded on the belief that digital art can transcend static boundaries. We combine state-of-the-art 3D rendering with immersive storytelling to create environments and products that inspire."
+        },
+        "jp": {
+          "title": "スタジオの歩みと理念",
+          "subtitle": "情熱と精度で創り上げるデジタル体験。",
+          "content": "Ukiyo Digitalは、デジタルアートが静的な境界を超えることができるという信念のもと設立されました。最先端の3Dレンダリングと没入型のストーリーテリングを組み合わせ、見る人を魅了する環境や製品を創り出しています。"
+        }
+      },
+      "bannerImage": "/assets/environmentrenders/env-1.jpg",
+      "createdAt": "2026-08-02"
+    }
+  ]
+}

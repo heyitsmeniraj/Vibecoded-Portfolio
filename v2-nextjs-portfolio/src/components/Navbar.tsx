@@ -31,6 +31,7 @@ export default function Navbar() {
           <Link href="/about" className="hover:text-gray-400 transition">{t[lang].about}</Link>
           <Link href="/work" className="hover:text-gray-400 transition">{t[lang].services}</Link>
           <Link href="/contact" className="hover:text-gray-400 transition">{t[lang].contact}</Link>
+          <Link href="/admin" className="text-xs uppercase tracking-widest text-zinc-400 hover:text-white px-3 py-1 border border-white/10 rounded-full hover:border-white/30 transition">Admin</Link>
           
           <button onClick={toggleLang} className="group relative px-4 py-1.5 border border-white/20 rounded-full hover:bg-white hover:text-black transition duration-300">
             <span className="text-xs font-semibold tracking-wider">{lang === 'en' ? '日本語' : 'ENG'}</span>
@@ -54,6 +55,7 @@ export default function Navbar() {
         <Link href="/about" onClick={() => setIsMenuOpen(false)} className="text-3xl tracking-widest font-light hover:text-gray-400 transition">{t[lang].about}</Link>
         <Link href="/work" onClick={() => setIsMenuOpen(false)} className="text-3xl tracking-widest font-light hover:text-gray-400 transition">{t[lang].services}</Link>
         <Link href="/contact" onClick={() => setIsMenuOpen(false)} className="text-3xl tracking-widest font-light hover:text-gray-400 transition">{t[lang].contact}</Link>
+        <Link href="/admin" onClick={() => setIsMenuOpen(false)} className="text-xl tracking-widest font-light text-zinc-400 hover:text-white transition">Admin Dashboard</Link>
         
         <button onClick={() => { toggleLang(); setIsMenuOpen(false); }} className="mt-8 px-8 py-3 border border-white/20 rounded-full hover:bg-white hover:text-black transition duration-300">
           <span className="text-sm font-semibold tracking-wider">{lang === 'en' ? '日本語' : 'ENG'}</span>
