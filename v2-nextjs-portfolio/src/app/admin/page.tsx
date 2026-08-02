@@ -3,6 +3,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import defaultProjectsData from '@/data/projects.json';
+import defaultPagesData from '@/data/pages.json';
 
 interface Project {
   id: string;
@@ -50,6 +52,13 @@ interface CorePagesData {
   };
 }
 
+interface MediaItem {
+  id: string;
+  name: string;
+  url: string;
+  uploadedAt: string;
+}
+
 interface Toast {
   id: string;
   type: 'success' | 'error' | 'info';
@@ -67,10 +76,9 @@ export default function AdminDashboard() {
 
   // Data states
   const [projects, setProjects] = useState<Project[]>([]);
-  const [corePages, setCorePages] = useState<CorePagesData | null>(null);
-  const [customPages, setCustomPages] = useState<CustomPage[]>([]);
-  const [mediaFiles, setMediaFiles] = useState<{ name: string; url: string }[]>([]);
-  const [loadingData, setLoadingData] = useState(false);
+  const [corePages, setCorePages] = useState<CorePagesData>(defaultPagesData.core);
+  const [customPages, setCustomPages] = useState<CustomPage[]>(defaultPagesData.custom || []);
+  const [mediaFiles, setMediaFiles] = useState<MediaItem[]>([]);
 
   // Toasts state
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -85,28 +93,47 @@ export default function AdminDashboard() {
   const [isPageModalOpen, setIsPageModalOpen] = useState(false);
   const [editingPage, setEditingPage] = useState<Partial<CustomPage> | null>(null);
 
-  // Uploading states
-  const [isUploading, setIsUploading] = useState(false);
-  const [uploadProgress, setUploadProgress] = useState('');
+  // File Input Ref
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Check auth on mount
+  // Check auth & load stored data on mount
   useEffect(() => {
     const savedToken = sessionStorage.getItem('admin_token');
     const storedPasscode = localStorage.getItem('custom_admin_passcode') || 'admin123';
     if (savedToken === storedPasscode) {
       setIsAuthenticated(true);
     }
+    loadAllData();
   }, []);
 
-  // Fetch data when authenticated
-  useEffect(() => {
-    if (isAuthenticated) {
-      fetchProjects();
-      fetchPages();
-      fetchMedia();
+  const loadAllData = () => {
+    // Load projects
+    const storedProjects = localStorage.getItem('ukiyo_projects');
+    if (storedProjects) {
+      try { setProjects(JSON.parse(storedProjects)); } catch (e) { setProjects(defaultProjectsData as Project[]); }
+    } else {
+      setProjects(defaultProjectsData as Project[]);
     }
-  }, [isAuthenticated]);
+
+    // Load pages
+    const storedPages = localStorage.getItem('ukiyo_pages');
+    if (storedPages) {
+      try {
+        const parsed = JSON.parse(storedPages);
+        if (parsed.core) setCorePages(parsed.core);
+        if (parsed.custom) setCustomPages(parsed.custom);
+      } catch (e) {}
+    } else {
+      setCorePages(defaultPagesData.core);
+      setCustomPages(defaultPagesData.custom || []);
+    }
+
+    // Load media
+    const storedMedia = localStorage.getItem('ukiyo_media');
+    if (storedMedia) {
+      try { setMediaFiles(JSON.parse(storedMedia)); } catch (e) { setMediaFiles([]); }
+    }
+  };
 
   const showToast = (message: string, type: 'success' | 'error' | 'info' = 'success') => {
     const id = Math.random().toString(36).substring(2, 9);
@@ -135,146 +162,76 @@ export default function AdminDashboard() {
     showToast('Logged out successfully', 'info');
   };
 
-  // Data fetching functions
-  const fetchProjects = async () => {
-    setLoadingData(true);
-    try {
-      const res = await fetch('/api/projects');
-      const data = await res.json();
-      if (Array.isArray(data)) setProjects(data);
-    } catch (err) {
-      showToast('Failed to fetch projects', 'error');
-    } finally {
-      setLoadingData(false);
-    }
-  };
+  // Image Upload via FileReader (Base64)
+  const handleFileUpload = (file: File, targetField?: 'project' | 'page') => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const dataUrl = e.target?.result as string;
+      if (!dataUrl) return;
 
-  const fetchPages = async () => {
-    try {
-      const res = await fetch('/api/pages');
-      const data = await res.json();
-      if (data.core) setCorePages(data.core);
-      if (data.custom) setCustomPages(data.custom);
-    } catch (err) {
-      showToast('Failed to fetch pages data', 'error');
-    }
-  };
+      const newItem: MediaItem = {
+        id: 'img_' + Math.random().toString(36).substring(2, 9),
+        name: file.name,
+        url: dataUrl,
+        uploadedAt: new Date().toLocaleDateString()
+      };
 
-  const fetchMedia = async () => {
-    try {
-      const res = await fetch('/api/upload');
-      const data = await res.json();
-      if (data.files) setMediaFiles(data.files);
-    } catch (err) {
-      showToast('Failed to fetch media assets', 'error');
-    }
-  };
+      const updatedMedia = [newItem, ...mediaFiles];
+      setMediaFiles(updatedMedia);
+      localStorage.setItem('ukiyo_media', JSON.stringify(updatedMedia));
 
-  // File Upload Handlers
-  const handleFileUpload = async (file: File): Promise<string | null> => {
-    setIsUploading(true);
-    setUploadProgress(`Uploading ${file.name}...`);
-    try {
-      const formData = new FormData();
-      formData.append('file', file);
-
-      const res = await fetch('/api/upload', {
-        method: 'POST',
-        body: formData,
-      });
-
-      const data = await res.json();
-      if (data.success && data.url) {
-        showToast('Image uploaded successfully!', 'success');
-        fetchMedia();
-        return data.url;
-      } else {
-        throw new Error(data.error || 'Upload failed');
-      }
-    } catch (err: any) {
-      showToast(err.message || 'Image upload failed', 'error');
-      return null;
-    } finally {
-      setIsUploading(false);
-      setUploadProgress('');
-    }
-  };
-
-  const handleDirectUpload = async (e: React.ChangeEvent<HTMLInputElement>, targetField?: 'project' | 'page') => {
-    if (!e.target.files || e.target.files.length === 0) return;
-    const file = e.target.files[0];
-    const url = await handleFileUpload(file);
-    if (url) {
       if (targetField === 'project' && editingProject) {
-        setEditingProject({ ...editingProject, image: url });
+        setEditingProject({ ...editingProject, image: dataUrl });
       } else if (targetField === 'page' && editingPage) {
-        setEditingPage({ ...editingPage, bannerImage: url });
+        setEditingPage({ ...editingPage, bannerImage: dataUrl });
       }
-    }
+
+      showToast(`Image "${file.name}" uploaded successfully!`, 'success');
+    };
+    reader.readAsDataURL(file);
   };
 
-  const handleDeleteMedia = async (filename: string) => {
-    if (!confirm(`Are you sure you want to delete "${filename}"?`)) return;
-    try {
-      const res = await fetch(`/api/upload?file=${encodeURIComponent(filename)}`, {
-        method: 'DELETE',
-      });
-      const data = await res.json();
-      if (data.success) {
-        showToast('Media file deleted', 'info');
-        fetchMedia();
-      } else {
-        throw new Error(data.error);
-      }
-    } catch (err: any) {
-      showToast(err.message || 'Failed to delete file', 'error');
-    }
+  const handleDeleteMedia = (id: string) => {
+    if (!confirm('Delete this uploaded image?')) return;
+    const updated = mediaFiles.filter(m => m.id !== id);
+    setMediaFiles(updated);
+    localStorage.setItem('ukiyo_media', JSON.stringify(updated));
+    showToast('Media item deleted', 'info');
   };
 
-  // Project CRUD
-  const handleSaveProject = async (e: React.FormEvent) => {
+  // Save Projects to LocalStorage
+  const saveProjectsState = (newProjects: Project[]) => {
+    setProjects(newProjects);
+    localStorage.setItem('ukiyo_projects', JSON.stringify(newProjects));
+  };
+
+  const handleSaveProject = (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingProject?.id || !editingProject.category || !editingProject.image) {
       showToast('Please fill in required fields (ID, Category, Image)', 'error');
       return;
     }
 
-    try {
-      const res = await fetch('/api/projects', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(editingProject),
-      });
-      const data = await res.json();
-      if (data.success) {
-        showToast(`Project "${editingProject.id}" saved successfully!`, 'success');
-        setIsProjectModalOpen(false);
-        setEditingProject(null);
-        fetchProjects();
-      } else {
-        throw new Error(data.error);
-      }
-    } catch (err: any) {
-      showToast(err.message || 'Failed to save project', 'error');
+    const updatedProjects = [...projects];
+    const existingIndex = updatedProjects.findIndex(p => p.id === editingProject.id);
+
+    if (existingIndex !== -1) {
+      updatedProjects[existingIndex] = editingProject as Project;
+    } else {
+      updatedProjects.unshift(editingProject as Project);
     }
+
+    saveProjectsState(updatedProjects);
+    showToast(`Project "${editingProject.id}" saved!`, 'success');
+    setIsProjectModalOpen(false);
+    setEditingProject(null);
   };
 
-  const handleDeleteProject = async (id: string) => {
-    if (!confirm(`Delete project "${id}"? This action cannot be undone.`)) return;
-    try {
-      const res = await fetch(`/api/projects?id=${encodeURIComponent(id)}`, {
-        method: 'DELETE',
-      });
-      const data = await res.json();
-      if (data.success) {
-        showToast('Project deleted', 'info');
-        fetchProjects();
-      } else {
-        throw new Error(data.error);
-      }
-    } catch (err: any) {
-      showToast(err.message || 'Failed to delete project', 'error');
-    }
+  const handleDeleteProject = (id: string) => {
+    if (!confirm(`Delete project "${id}"?`)) return;
+    const updated = projects.filter(p => p.id !== id);
+    saveProjectsState(updated);
+    showToast('Project deleted', 'info');
   };
 
   const openNewProjectModal = () => {
@@ -306,76 +263,48 @@ export default function AdminDashboard() {
     setIsProjectModalOpen(true);
   };
 
-  // Core Pages Save
-  const handleSaveCorePages = async () => {
-    if (!corePages) return;
-    try {
-      const resHome = await fetch('/api/pages', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'core', pageKey: 'home', data: corePages.home }),
-      });
-      const resWork = await fetch('/api/pages', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'core', pageKey: 'work', data: corePages.work }),
-      });
-
-      if (resHome.ok && resWork.ok) {
-        showToast('Core pages content updated successfully!', 'success');
-        fetchPages();
-      } else {
-        throw new Error('Failed to update core pages');
-      }
-    } catch (err: any) {
-      showToast(err.message || 'Error saving core pages', 'error');
-    }
+  // Save Pages State
+  const savePagesState = (newCore: CorePagesData, newCustom: CustomPage[]) => {
+    setCorePages(newCore);
+    setCustomPages(newCustom);
+    localStorage.setItem('ukiyo_pages', JSON.stringify({ core: newCore, custom: newCustom }));
   };
 
-  // Custom Page CRUD
-  const handleSaveCustomPage = async (e: React.FormEvent) => {
+  const handleSaveCorePages = () => {
+    savePagesState(corePages, customPages);
+    showToast('Core pages content updated successfully!', 'success');
+  };
+
+  const handleSaveCustomPage = (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingPage?.slug) {
       showToast('Page Slug is required', 'error');
       return;
     }
 
-    try {
-      const res = await fetch('/api/pages', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'custom', customPage: editingPage }),
+    const updatedCustomPages = [...customPages];
+    const index = updatedCustomPages.findIndex(p => p.slug === editingPage.slug);
+
+    if (index !== -1) {
+      updatedCustomPages[index] = editingPage as CustomPage;
+    } else {
+      updatedCustomPages.push({
+        ...(editingPage as CustomPage),
+        createdAt: new Date().toISOString().split('T')[0]
       });
-      const data = await res.json();
-      if (data.success) {
-        showToast(`Custom page "/page/${editingPage.slug}" saved!`, 'success');
-        setIsPageModalOpen(false);
-        setEditingPage(null);
-        fetchPages();
-      } else {
-        throw new Error(data.error);
-      }
-    } catch (err: any) {
-      showToast(err.message || 'Failed to save page', 'error');
     }
+
+    savePagesState(corePages, updatedCustomPages);
+    showToast(`Page "/page/${editingPage.slug}" saved!`, 'success');
+    setIsPageModalOpen(false);
+    setEditingPage(null);
   };
 
-  const handleDeleteCustomPage = async (slug: string) => {
+  const handleDeleteCustomPage = (slug: string) => {
     if (!confirm(`Delete dynamic page "/page/${slug}"?`)) return;
-    try {
-      const res = await fetch(`/api/pages?slug=${encodeURIComponent(slug)}`, {
-        method: 'DELETE',
-      });
-      const data = await res.json();
-      if (data.success) {
-        showToast(`Page "/page/${slug}" deleted`, 'info');
-        fetchPages();
-      } else {
-        throw new Error(data.error);
-      }
-    } catch (err: any) {
-      showToast(err.message || 'Failed to delete page', 'error');
-    }
+    const updatedCustom = customPages.filter(p => p.slug !== slug);
+    savePagesState(corePages, updatedCustom);
+    showToast(`Page "/page/${slug}" deleted`, 'info');
   };
 
   const openNewPageModal = () => {
@@ -396,6 +325,25 @@ export default function AdminDashboard() {
       },
     });
     setIsPageModalOpen(true);
+  };
+
+  // Download JSON files export
+  const exportDataFiles = () => {
+    const projectsBlob = new Blob([JSON.stringify(projects, null, 2)], { type: 'application/json' });
+    const projectsUrl = URL.createObjectURL(projectsBlob);
+    const a = document.createElement('a');
+    a.href = projectsUrl;
+    a.download = 'projects.json';
+    a.click();
+
+    const pagesBlob = new Blob([JSON.stringify({ core: corePages, custom: customPages }, null, 2)], { type: 'application/json' });
+    const pagesUrl = URL.createObjectURL(pagesBlob);
+    const b = document.createElement('a');
+    b.href = pagesUrl;
+    b.download = 'pages.json';
+    b.click();
+
+    showToast('Exported projects.json & pages.json downloads!', 'info');
   };
 
   // Login Barrier View
@@ -483,6 +431,12 @@ export default function AdminDashboard() {
         </div>
 
         <div className="flex items-center gap-4">
+          <button
+            onClick={exportDataFiles}
+            className="text-xs text-zinc-300 hover:text-white px-3 py-1.5 border border-white/20 rounded-full hover:bg-white/10 transition flex items-center gap-1.5"
+          >
+            <span>💾 Export JSON Files</span>
+          </button>
           <Link
             href="/"
             target="_blank"
@@ -551,7 +505,6 @@ export default function AdminDashboard() {
         {/* TAB 1: OVERVIEW */}
         {activeTab === 'overview' && (
           <div className="space-y-8">
-            {/* Quick Metrics */}
             <div className="grid sm:grid-cols-3 gap-6">
               <div className="bg-zinc-900/60 border border-white/10 rounded-xl p-6">
                 <span className="text-xs uppercase tracking-widest text-zinc-500 font-medium">Total Portfolio Items</span>
@@ -566,11 +519,10 @@ export default function AdminDashboard() {
               <div className="bg-zinc-900/60 border border-white/10 rounded-xl p-6">
                 <span className="text-xs uppercase tracking-widest text-zinc-500 font-medium">Uploaded Assets</span>
                 <div className="text-4xl font-light mt-2">{mediaFiles.length}</div>
-                <div className="text-xs text-zinc-400 mt-2">Saved in public/uploads</div>
+                <div className="text-xs text-zinc-400 mt-2">Stored in Browser Library</div>
               </div>
             </div>
 
-            {/* Quick Actions Panel */}
             <div className="bg-zinc-900/40 border border-white/10 rounded-xl p-6">
               <h2 className="text-lg font-light mb-4">Quick Management Actions</h2>
               <div className="flex flex-wrap gap-4">
@@ -601,7 +553,6 @@ export default function AdminDashboard() {
               </div>
             </div>
 
-            {/* Recent Projects Preview */}
             <div className="bg-zinc-900/40 border border-white/10 rounded-xl p-6">
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-lg font-light">Recent Projects Overview</h2>
@@ -677,7 +628,6 @@ export default function AdminDashboard() {
               </button>
             </div>
 
-            {/* Projects Table / Grid */}
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredProjects.map((p) => (
                 <div key={p.id} className="bg-zinc-900/60 border border-white/10 rounded-xl overflow-hidden flex flex-col justify-between">
@@ -740,7 +690,6 @@ export default function AdminDashboard() {
         {/* TAB 3: PAGE EDITOR */}
         {activeTab === 'pages' && (
           <div className="space-y-10">
-            {/* Core Site Pages Section */}
             <div className="bg-zinc-900/60 border border-white/10 rounded-xl p-6">
               <div className="flex justify-between items-center mb-6">
                 <div>
@@ -757,7 +706,6 @@ export default function AdminDashboard() {
 
               {corePages && (
                 <div className="space-y-8">
-                  {/* Home Hero Subtitle */}
                   <div className="border border-white/10 rounded-lg p-5 bg-black/40">
                     <h3 className="text-sm font-medium mb-4 text-zinc-300">Home Page Hero Subtitle</h3>
                     <div className="grid md:grid-cols-2 gap-4">
@@ -798,7 +746,6 @@ export default function AdminDashboard() {
                     </div>
                   </div>
 
-                  {/* Services Header */}
                   <div className="border border-white/10 rounded-lg p-5 bg-black/40">
                     <h3 className="text-sm font-medium mb-4 text-zinc-300">Services Page (/work) Header</h3>
                     <div className="grid md:grid-cols-2 gap-4">
@@ -842,7 +789,6 @@ export default function AdminDashboard() {
               )}
             </div>
 
-            {/* Custom Dynamic Pages Section */}
             <div className="bg-zinc-900/60 border border-white/10 rounded-xl p-6">
               <div className="flex justify-between items-center mb-6">
                 <div>
@@ -908,7 +854,6 @@ export default function AdminDashboard() {
         {/* TAB 4: MEDIA & UPLOADS */}
         {activeTab === 'media' && (
           <div className="space-y-8">
-            {/* Upload Zone */}
             <div className="bg-zinc-900/60 border border-dashed border-white/20 rounded-xl p-8 text-center hover:border-white/40 transition">
               <input
                 type="file"
@@ -922,29 +867,27 @@ export default function AdminDashboard() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
                 <h3 className="text-lg font-light mb-2">Upload Image Asset</h3>
-                <p className="text-xs text-zinc-400 mb-6">Supports JPG, PNG, WEBP, GIF (Saved automatically to server)</p>
+                <p className="text-xs text-zinc-400 mb-6">Supports JPG, PNG, WEBP, GIF (Saved to Browser Asset Library)</p>
 
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  disabled={isUploading}
-                  className="px-6 py-3 bg-white text-black text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-zinc-200 transition disabled:opacity-50"
+                  className="px-6 py-3 bg-white text-black text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-zinc-200 transition"
                 >
-                  {isUploading ? uploadProgress || 'Uploading...' : 'Choose Image File'}
+                  Choose Image File
                 </button>
               </div>
             </div>
 
-            {/* Media Gallery */}
             <div>
               <h2 className="text-xl font-light mb-4">Uploaded Asset Library ({mediaFiles.length})</h2>
               {mediaFiles.length === 0 ? (
                 <div className="text-center py-12 text-zinc-500 font-light text-sm bg-zinc-900/30 rounded-xl border border-white/5">
-                  No images uploaded yet.
+                  No images uploaded yet. Upload an image above to use it across your website.
                 </div>
               ) : (
                 <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                   {mediaFiles.map((item) => (
-                    <div key={item.name} className="bg-zinc-900/60 border border-white/10 rounded-xl overflow-hidden group">
+                    <div key={item.id} className="bg-zinc-900/60 border border-white/10 rounded-xl overflow-hidden group">
                       <div className="h-44 relative bg-zinc-800">
                         <Image src={item.url} alt={item.name} fill className="object-cover" />
                       </div>
@@ -958,10 +901,10 @@ export default function AdminDashboard() {
                             }}
                             className="flex-1 text-[11px] py-1 border border-white/20 rounded hover:bg-white hover:text-black transition"
                           >
-                            Copy URL
+                            Copy Data URL
                           </button>
                           <button
-                            onClick={() => handleDeleteMedia(item.name)}
+                            onClick={() => handleDeleteMedia(item.id)}
                             className="px-2 text-[11px] py-1 border border-red-500/30 text-red-400 rounded hover:bg-red-500 hover:text-white transition"
                           >
                             Delete
@@ -1057,9 +1000,8 @@ export default function AdminDashboard() {
                 </div>
               </div>
 
-              {/* Main Image Selection */}
               <div>
-                <label className="block text-xs text-zinc-400 mb-1">Image URL / Asset Path *</label>
+                <label className="block text-xs text-zinc-400 mb-1">Image URL / Data URL *</label>
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -1073,7 +1015,7 @@ export default function AdminDashboard() {
                     <input
                       type="file"
                       accept="image/*"
-                      onChange={(e) => handleDirectUpload(e, 'project')}
+                      onChange={(e) => e.target.files && handleFileUpload(e.target.files[0], 'project')}
                       className="hidden"
                     />
                   </label>
@@ -1226,7 +1168,6 @@ export default function AdminDashboard() {
                 />
               </div>
 
-              {/* Banner Image */}
               <div>
                 <label className="block text-xs text-zinc-400 mb-1">Banner Image URL</label>
                 <div className="flex gap-2">
@@ -1241,7 +1182,7 @@ export default function AdminDashboard() {
                     <input
                       type="file"
                       accept="image/*"
-                      onChange={(e) => handleDirectUpload(e, 'page')}
+                      onChange={(e) => e.target.files && handleFileUpload(e.target.files[0], 'page')}
                       className="hidden"
                     />
                   </label>

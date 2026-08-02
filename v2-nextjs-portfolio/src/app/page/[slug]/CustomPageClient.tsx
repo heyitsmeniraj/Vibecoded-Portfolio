@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
 import FadeIn from '@/components/FadeIn';
+import defaultPagesData from '@/data/pages.json';
 
 interface CustomPageData {
   slug: string;
@@ -28,22 +29,26 @@ export default function CustomPageClient({ slug }: { slug: string }) {
   const { lang } = useLanguage();
   const [page, setPage] = useState<CustomPageData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
 
   useEffect(() => {
-    async function fetchPage() {
+    // Read from localStorage if available, or fall back to defaultPagesData
+    const storedPages = localStorage.getItem('ukiyo_pages');
+    let customList: CustomPageData[] = defaultPagesData.custom as CustomPageData[];
+
+    if (storedPages) {
       try {
-        const res = await fetch(`/api/pages?slug=${slug}`);
-        if (!res.ok) throw new Error('Page not found');
-        const data = await res.json();
-        setPage(data);
-      } catch (err) {
-        setError(true);
-      } finally {
-        setLoading(false);
-      }
+        const parsed = JSON.parse(storedPages);
+        if (parsed.custom && Array.isArray(parsed.custom)) {
+          customList = parsed.custom;
+        }
+      } catch (e) {}
     }
-    fetchPage();
+
+    const found = customList.find(p => p.slug === slug);
+    if (found) {
+      setPage(found);
+    }
+    setLoading(false);
   }, [slug]);
 
   if (loading) {
@@ -54,7 +59,7 @@ export default function CustomPageClient({ slug }: { slug: string }) {
     );
   }
 
-  if (error || !page) {
+  if (!page) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-6">
         <h1 className="text-4xl font-light mb-4">404 - Page Not Found</h1>
