@@ -70,7 +70,7 @@ export default function AdminDashboard() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [passcode, setPasscode] = useState('');
   const [passcodeError, setPasscodeError] = useState('');
-  
+
   // Dashboard navigation state
   const [activeTab, setActiveTab] = useState<'overview' | 'projects' | 'pages' | 'media' | 'settings'>('overview');
 
@@ -122,7 +122,7 @@ export default function AdminDashboard() {
         const parsed = JSON.parse(storedPages);
         if (parsed.core) setCorePages(parsed.core);
         if (parsed.custom) setCustomPages(parsed.custom);
-      } catch (e) {}
+      } catch (e) { }
     } else {
       setCorePages(defaultPagesData.core);
       setCustomPages(defaultPagesData.custom || []);
@@ -152,7 +152,7 @@ export default function AdminDashboard() {
       setPasscodeError('');
       showToast('Welcome back, Admin!', 'success');
     } else {
-      setPasscodeError('Invalid passcode. Try "admin123"');
+      setPasscodeError('Invalid passcode.');
     }
   };
 
@@ -367,7 +367,7 @@ export default function AdminDashboard() {
               <label className="block text-xs uppercase tracking-widest text-zinc-400 mb-2 font-medium">Passcode</label>
               <input
                 type="password"
-                placeholder="Enter passcode (Default: admin123)"
+                placeholder="Enter passcode"
                 value={passcode}
                 onChange={(e) => setPasscode(e.target.value)}
                 className="w-full bg-black/60 border border-white/15 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-white transition"
@@ -408,13 +408,12 @@ export default function AdminDashboard() {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto px-4 py-3 rounded-lg border text-sm shadow-xl flex items-center justify-between gap-4 transition duration-300 ${
-              toast.type === 'error'
+            className={`pointer-events-auto px-4 py-3 rounded-lg border text-sm shadow-xl flex items-center justify-between gap-4 transition duration-300 ${toast.type === 'error'
                 ? 'bg-red-950/90 border-red-500/50 text-red-200'
                 : toast.type === 'info'
-                ? 'bg-blue-950/90 border-blue-500/50 text-blue-200'
-                : 'bg-emerald-950/90 border-emerald-500/50 text-emerald-200'
-            }`}
+                  ? 'bg-blue-950/90 border-blue-500/50 text-blue-200'
+                  : 'bg-emerald-950/90 border-emerald-500/50 text-emerald-200'
+              }`}
           >
             <span>{toast.message}</span>
           </div>
@@ -462,41 +461,36 @@ export default function AdminDashboard() {
         <nav className="flex gap-2 border-b border-white/10 mb-8 overflow-x-auto pb-2">
           <button
             onClick={() => setActiveTab('overview')}
-            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${
-              activeTab === 'overview' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
-            }`}
+            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${activeTab === 'overview' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+              }`}
           >
             📊 Overview
           </button>
           <button
             onClick={() => setActiveTab('projects')}
-            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${
-              activeTab === 'projects' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
-            }`}
+            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${activeTab === 'projects' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+              }`}
           >
             🎨 Projects ({projects.length})
           </button>
           <button
             onClick={() => setActiveTab('pages')}
-            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${
-              activeTab === 'pages' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
-            }`}
+            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${activeTab === 'pages' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+              }`}
           >
             📄 Page Editor
           </button>
           <button
             onClick={() => setActiveTab('media')}
-            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${
-              activeTab === 'media' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
-            }`}
+            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${activeTab === 'media' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+              }`}
           >
             🖼️ Media & Uploads ({mediaFiles.length})
           </button>
           <button
             onClick={() => setActiveTab('settings')}
-            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${
-              activeTab === 'settings' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
-            }`}
+            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${activeTab === 'settings' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+              }`}
           >
             ⚙️ Security Settings
           </button>
