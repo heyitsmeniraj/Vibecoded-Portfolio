@@ -50,6 +50,14 @@ interface CorePagesData {
     en: { pageTitle: string; pageSubtitle: string };
     jp: { pageTitle: string; pageSubtitle: string };
   };
+  about: {
+    en: { aboutTitle: string; missionTitle: string; p1: string; p2: string; p3: string; aboutCta: string; aboutImage: string };
+    jp: { aboutTitle: string; missionTitle: string; p1: string; p2: string; p3: string; aboutCta: string; aboutImage: string };
+  };
+  contact: {
+    en: { contactTitle: string; contactText: string; contactName: string; contactEmail: string; contactMessage: string; contactSend: string; formspreeUrl: string };
+    jp: { contactTitle: string; contactText: string; contactName: string; contactEmail: string; contactMessage: string; contactSend: string; formspreeUrl: string };
+  };
 }
 
 interface MediaItem {
@@ -70,13 +78,13 @@ export default function AdminDashboard() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [passcode, setPasscode] = useState('');
   const [passcodeError, setPasscodeError] = useState('');
-
+  
   // Dashboard navigation state
   const [activeTab, setActiveTab] = useState<'overview' | 'projects' | 'pages' | 'media' | 'settings'>('overview');
 
   // Data states
   const [projects, setProjects] = useState<Project[]>([]);
-  const [corePages, setCorePages] = useState<CorePagesData>(defaultPagesData.core);
+  const [corePages, setCorePages] = useState<CorePagesData>(defaultPagesData.core as unknown as CorePagesData);
   const [customPages, setCustomPages] = useState<CustomPage[]>(defaultPagesData.custom || []);
   const [mediaFiles, setMediaFiles] = useState<MediaItem[]>([]);
 
@@ -92,6 +100,9 @@ export default function AdminDashboard() {
   // Page Modal State
   const [isPageModalOpen, setIsPageModalOpen] = useState(false);
   const [editingPage, setEditingPage] = useState<Partial<CustomPage> | null>(null);
+
+  // Core Pages Subtab
+  const [coreSubTab, setCoreSubTab] = useState<'home' | 'work' | 'about' | 'contact'>('contact');
 
   // File Input Ref
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -122,9 +133,9 @@ export default function AdminDashboard() {
         const parsed = JSON.parse(storedPages);
         if (parsed.core) setCorePages(parsed.core);
         if (parsed.custom) setCustomPages(parsed.custom);
-      } catch (e) { }
+      } catch (e) {}
     } else {
-      setCorePages(defaultPagesData.core);
+      setCorePages(defaultPagesData.core as unknown as CorePagesData);
       setCustomPages(defaultPagesData.custom || []);
     }
 
@@ -163,7 +174,7 @@ export default function AdminDashboard() {
   };
 
   // Image Upload via FileReader (Base64)
-  const handleFileUpload = (file: File, targetField?: 'project' | 'page') => {
+  const handleFileUpload = (file: File, targetField?: 'project' | 'page' | 'aboutImage') => {
     const reader = new FileReader();
     reader.onload = (e) => {
       const dataUrl = e.target?.result as string;
@@ -184,6 +195,15 @@ export default function AdminDashboard() {
         setEditingProject({ ...editingProject, image: dataUrl });
       } else if (targetField === 'page' && editingPage) {
         setEditingPage({ ...editingPage, bannerImage: dataUrl });
+      } else if (targetField === 'aboutImage' && corePages) {
+        setCorePages({
+          ...corePages,
+          about: {
+            ...corePages.about,
+            en: { ...corePages.about.en, aboutImage: dataUrl },
+            jp: { ...corePages.about.jp, aboutImage: dataUrl }
+          }
+        });
       }
 
       showToast(`Image "${file.name}" uploaded successfully!`, 'success');
@@ -408,12 +428,13 @@ export default function AdminDashboard() {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto px-4 py-3 rounded-lg border text-sm shadow-xl flex items-center justify-between gap-4 transition duration-300 ${toast.type === 'error'
+            className={`pointer-events-auto px-4 py-3 rounded-lg border text-sm shadow-xl flex items-center justify-between gap-4 transition duration-300 ${
+              toast.type === 'error'
                 ? 'bg-red-950/90 border-red-500/50 text-red-200'
                 : toast.type === 'info'
-                  ? 'bg-blue-950/90 border-blue-500/50 text-blue-200'
-                  : 'bg-emerald-950/90 border-emerald-500/50 text-emerald-200'
-              }`}
+                ? 'bg-blue-950/90 border-blue-500/50 text-blue-200'
+                : 'bg-emerald-950/90 border-emerald-500/50 text-emerald-200'
+            }`}
           >
             <span>{toast.message}</span>
           </div>
@@ -461,36 +482,41 @@ export default function AdminDashboard() {
         <nav className="flex gap-2 border-b border-white/10 mb-8 overflow-x-auto pb-2">
           <button
             onClick={() => setActiveTab('overview')}
-            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${activeTab === 'overview' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
-              }`}
+            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${
+              activeTab === 'overview' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+            }`}
           >
             📊 Overview
           </button>
           <button
             onClick={() => setActiveTab('projects')}
-            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${activeTab === 'projects' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
-              }`}
+            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${
+              activeTab === 'projects' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+            }`}
           >
             🎨 Projects ({projects.length})
           </button>
           <button
             onClick={() => setActiveTab('pages')}
-            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${activeTab === 'pages' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
-              }`}
+            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${
+              activeTab === 'pages' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+            }`}
           >
             📄 Page Editor
           </button>
           <button
             onClick={() => setActiveTab('media')}
-            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${activeTab === 'media' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
-              }`}
+            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${
+              activeTab === 'media' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+            }`}
           >
             🖼️ Media & Uploads ({mediaFiles.length})
           </button>
           <button
             onClick={() => setActiveTab('settings')}
-            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${activeTab === 'settings' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
-              }`}
+            className={`px-5 py-2.5 text-sm rounded-lg transition font-medium whitespace-nowrap ${
+              activeTab === 'settings' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+            }`}
           >
             ⚙️ Security Settings
           </button>
@@ -539,10 +565,13 @@ export default function AdminDashboard() {
                   + Add Custom Dynamic Page
                 </button>
                 <button
-                  onClick={() => setActiveTab('media')}
+                  onClick={() => {
+                    setActiveTab('pages');
+                    setCoreSubTab('contact');
+                  }}
                   className="px-5 py-2.5 bg-white/10 border border-white/20 text-white font-semibold text-xs rounded-lg uppercase tracking-wider hover:bg-white/20 transition"
                 >
-                  📤 Upload Images
+                  ✉️ Edit Contact Page
                 </button>
               </div>
             </div>
@@ -684,11 +713,12 @@ export default function AdminDashboard() {
         {/* TAB 3: PAGE EDITOR */}
         {activeTab === 'pages' && (
           <div className="space-y-10">
+            {/* Core Site Pages Section */}
             <div className="bg-zinc-900/60 border border-white/10 rounded-xl p-6">
-              <div className="flex justify-between items-center mb-6">
+              <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
                 <div>
                   <h2 className="text-xl font-light">Core Site Pages Content</h2>
-                  <p className="text-xs text-zinc-400 font-light">Edit text on Home & Services pages</p>
+                  <p className="text-xs text-zinc-400 font-light">Edit text & settings for Home, Services, About, and Contact pages</p>
                 </div>
                 <button
                   onClick={handleSaveCorePages}
@@ -698,91 +728,595 @@ export default function AdminDashboard() {
                 </button>
               </div>
 
-              {corePages && (
-                <div className="space-y-8">
-                  <div className="border border-white/10 rounded-lg p-5 bg-black/40">
-                    <h3 className="text-sm font-medium mb-4 text-zinc-300">Home Page Hero Subtitle</h3>
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs text-zinc-400 mb-1">English Subtitle</label>
-                        <textarea
-                          rows={3}
-                          value={corePages.home?.en?.heroSubtitle || ''}
-                          onChange={(e) =>
-                            setCorePages({
-                              ...corePages,
-                              home: {
-                                ...corePages.home,
-                                en: { ...corePages.home.en, heroSubtitle: e.target.value },
-                              },
-                            })
-                          }
-                          className="w-full bg-zinc-900 border border-white/15 rounded p-3 text-sm focus:outline-none focus:border-white"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs text-zinc-400 mb-1">Japanese Subtitle (日本語)</label>
-                        <textarea
-                          rows={3}
-                          value={corePages.home?.jp?.heroSubtitle || ''}
-                          onChange={(e) =>
-                            setCorePages({
-                              ...corePages,
-                              home: {
-                                ...corePages.home,
-                                jp: { ...corePages.home.jp, heroSubtitle: e.target.value },
-                              },
-                            })
-                          }
-                          className="w-full bg-zinc-900 border border-white/15 rounded p-3 text-sm focus:outline-none focus:border-white"
-                        />
-                      </div>
-                    </div>
-                  </div>
+              {/* Sub-tabs for Core Pages */}
+              <div className="flex gap-2 border-b border-white/10 mb-6 pb-2">
+                <button
+                  onClick={() => setCoreSubTab('contact')}
+                  className={`px-4 py-2 text-xs rounded transition uppercase tracking-wider font-semibold ${
+                    coreSubTab === 'contact' ? 'bg-white/20 text-white border border-white/30' : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  ✉️ Contact Page
+                </button>
+                <button
+                  onClick={() => setCoreSubTab('about')}
+                  className={`px-4 py-2 text-xs rounded transition uppercase tracking-wider font-semibold ${
+                    coreSubTab === 'about' ? 'bg-white/20 text-white border border-white/30' : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  ℹ️ About Page
+                </button>
+                <button
+                  onClick={() => setCoreSubTab('home')}
+                  className={`px-4 py-2 text-xs rounded transition uppercase tracking-wider font-semibold ${
+                    coreSubTab === 'home' ? 'bg-white/20 text-white border border-white/30' : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  🏠 Home Page
+                </button>
+                <button
+                  onClick={() => setCoreSubTab('work')}
+                  className={`px-4 py-2 text-xs rounded transition uppercase tracking-wider font-semibold ${
+                    coreSubTab === 'work' ? 'bg-white/20 text-white border border-white/30' : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  💼 Services (/work) Page
+                </button>
+              </div>
 
-                  <div className="border border-white/10 rounded-lg p-5 bg-black/40">
-                    <h3 className="text-sm font-medium mb-4 text-zinc-300">Services Page (/work) Header</h3>
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs text-zinc-400 mb-1">English Page Subtitle</label>
-                        <input
-                          type="text"
-                          value={corePages.work?.en?.pageSubtitle || ''}
-                          onChange={(e) =>
-                            setCorePages({
-                              ...corePages,
-                              work: {
-                                ...corePages.work,
-                                en: { ...corePages.work.en, pageSubtitle: e.target.value },
-                              },
-                            })
-                          }
-                          className="w-full bg-zinc-900 border border-white/15 rounded p-3 text-sm focus:outline-none focus:border-white"
-                        />
+              {corePages && (
+                <div className="space-y-6">
+                  {/* CONTACT PAGE EDITING */}
+                  {coreSubTab === 'contact' && (
+                    <div className="space-y-6">
+                      <div className="border border-white/10 rounded-lg p-5 bg-black/40">
+                        <h3 className="text-sm font-medium mb-4 text-zinc-300">Contact Formspree Action Endpoint URL</h3>
+                        <div>
+                          <label className="block text-xs text-zinc-400 mb-1">Formspree Form URL</label>
+                          <input
+                            type="text"
+                            value={corePages.contact?.en?.formspreeUrl || ''}
+                            onChange={(e) =>
+                              setCorePages({
+                                ...corePages,
+                                contact: {
+                                  ...corePages.contact,
+                                  en: { ...corePages.contact.en, formspreeUrl: e.target.value },
+                                  jp: { ...corePages.contact.jp, formspreeUrl: e.target.value }
+                                }
+                              })
+                            }
+                            placeholder="e.g. https://formspree.io/f/xvznvwzk"
+                            className="w-full bg-zinc-900 border border-white/15 rounded p-3 text-sm focus:outline-none focus:border-white font-mono"
+                          />
+                        </div>
                       </div>
-                      <div>
-                        <label className="block text-xs text-zinc-400 mb-1">Japanese Page Subtitle (日本語)</label>
-                        <input
-                          type="text"
-                          value={corePages.work?.jp?.pageSubtitle || ''}
-                          onChange={(e) =>
-                            setCorePages({
-                              ...corePages,
-                              work: {
-                                ...corePages.work,
-                                jp: { ...corePages.work.jp, pageSubtitle: e.target.value },
-                              },
-                            })
-                          }
-                          className="w-full bg-zinc-900 border border-white/15 rounded p-3 text-sm focus:outline-none focus:border-white"
-                        />
+
+                      <div className="grid md:grid-cols-2 gap-6">
+                        {/* EN Contact */}
+                        <div className="border border-white/10 rounded-lg p-5 bg-black/40 space-y-4">
+                          <h3 className="text-xs uppercase tracking-wider text-zinc-300 font-semibold">English Contact Text</h3>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Page Title</label>
+                            <input
+                              type="text"
+                              value={corePages.contact?.en?.contactTitle || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  contact: {
+                                    ...corePages.contact,
+                                    en: { ...corePages.contact.en, contactTitle: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Subtitle / Message</label>
+                            <textarea
+                              rows={2}
+                              value={corePages.contact?.en?.contactText || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  contact: {
+                                    ...corePages.contact,
+                                    en: { ...corePages.contact.en, contactText: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Name Input Placeholder</label>
+                            <input
+                              type="text"
+                              value={corePages.contact?.en?.contactName || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  contact: {
+                                    ...corePages.contact,
+                                    en: { ...corePages.contact.en, contactName: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Email Input Placeholder</label>
+                            <input
+                              type="text"
+                              value={corePages.contact?.en?.contactEmail || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  contact: {
+                                    ...corePages.contact,
+                                    en: { ...corePages.contact.en, contactEmail: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Send Button Text</label>
+                            <input
+                              type="text"
+                              value={corePages.contact?.en?.contactSend || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  contact: {
+                                    ...corePages.contact,
+                                    en: { ...corePages.contact.en, contactSend: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                        </div>
+
+                        {/* JP Contact */}
+                        <div className="border border-white/10 rounded-lg p-5 bg-black/40 space-y-4">
+                          <h3 className="text-xs uppercase tracking-wider text-zinc-300 font-semibold">Japanese Contact Text (日本語)</h3>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Page Title (JP)</label>
+                            <input
+                              type="text"
+                              value={corePages.contact?.jp?.contactTitle || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  contact: {
+                                    ...corePages.contact,
+                                    jp: { ...corePages.contact.jp, contactTitle: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Subtitle / Message (JP)</label>
+                            <textarea
+                              rows={2}
+                              value={corePages.contact?.jp?.contactText || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  contact: {
+                                    ...corePages.contact,
+                                    jp: { ...corePages.contact.jp, contactText: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Name Input Placeholder (JP)</label>
+                            <input
+                              type="text"
+                              value={corePages.contact?.jp?.contactName || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  contact: {
+                                    ...corePages.contact,
+                                    jp: { ...corePages.contact.jp, contactName: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Email Input Placeholder (JP)</label>
+                            <input
+                              type="text"
+                              value={corePages.contact?.jp?.contactEmail || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  contact: {
+                                    ...corePages.contact,
+                                    jp: { ...corePages.contact.jp, contactEmail: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Send Button Text (JP)</label>
+                            <input
+                              type="text"
+                              value={corePages.contact?.jp?.contactSend || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  contact: {
+                                    ...corePages.contact,
+                                    jp: { ...corePages.contact.jp, contactSend: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  )}
+
+                  {/* ABOUT PAGE EDITING */}
+                  {coreSubTab === 'about' && (
+                    <div className="space-y-6">
+                      <div className="border border-white/10 rounded-lg p-5 bg-black/40">
+                        <h3 className="text-sm font-medium mb-4 text-zinc-300">About Page Main Image</h3>
+                        <div className="flex gap-2">
+                          <input
+                            type="text"
+                            value={corePages.about?.en?.aboutImage || ''}
+                            onChange={(e) =>
+                              setCorePages({
+                                ...corePages,
+                                about: {
+                                  ...corePages.about,
+                                  en: { ...corePages.about.en, aboutImage: e.target.value },
+                                  jp: { ...corePages.about.jp, aboutImage: e.target.value }
+                                }
+                              })
+                            }
+                            className="flex-1 bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white font-mono"
+                          />
+                          <label className="px-4 py-2.5 bg-white/10 border border-white/20 text-xs text-white rounded cursor-pointer hover:bg-white/20 transition flex items-center">
+                            <span>Upload Image</span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              onChange={(e) => e.target.files && handleFileUpload(e.target.files[0], 'aboutImage')}
+                              className="hidden"
+                            />
+                          </label>
+                        </div>
+                      </div>
+
+                      <div className="grid md:grid-cols-2 gap-6">
+                        {/* EN About */}
+                        <div className="border border-white/10 rounded-lg p-5 bg-black/40 space-y-4">
+                          <h3 className="text-xs uppercase tracking-wider text-zinc-300 font-semibold">English About Content</h3>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Page Title</label>
+                            <input
+                              type="text"
+                              value={corePages.about?.en?.aboutTitle || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  about: {
+                                    ...corePages.about,
+                                    en: { ...corePages.about.en, aboutTitle: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Mission Title</label>
+                            <input
+                              type="text"
+                              value={corePages.about?.en?.missionTitle || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  about: {
+                                    ...corePages.about,
+                                    en: { ...corePages.about.en, missionTitle: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Paragraph 1</label>
+                            <textarea
+                              rows={3}
+                              value={corePages.about?.en?.p1 || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  about: {
+                                    ...corePages.about,
+                                    en: { ...corePages.about.en, p1: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Paragraph 2</label>
+                            <textarea
+                              rows={3}
+                              value={corePages.about?.en?.p2 || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  about: {
+                                    ...corePages.about,
+                                    en: { ...corePages.about.en, p2: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Paragraph 3 (Floating World Description)</label>
+                            <textarea
+                              rows={3}
+                              value={corePages.about?.en?.p3 || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  about: {
+                                    ...corePages.about,
+                                    en: { ...corePages.about.en, p3: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">CTA Button Text (e.g. START A PROJECT)</label>
+                            <input
+                              type="text"
+                              value={corePages.about?.en?.aboutCta || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  about: {
+                                    ...corePages.about,
+                                    en: { ...corePages.about.en, aboutCta: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                        </div>
+
+                        {/* JP About */}
+                        <div className="border border-white/10 rounded-lg p-5 bg-black/40 space-y-4">
+                          <h3 className="text-xs uppercase tracking-wider text-zinc-300 font-semibold">Japanese About Content (日本語)</h3>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Page Title (JP)</label>
+                            <input
+                              type="text"
+                              value={corePages.about?.jp?.aboutTitle || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  about: {
+                                    ...corePages.about,
+                                    jp: { ...corePages.about.jp, aboutTitle: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Mission Title (JP)</label>
+                            <input
+                              type="text"
+                              value={corePages.about?.jp?.missionTitle || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  about: {
+                                    ...corePages.about,
+                                    jp: { ...corePages.about.jp, missionTitle: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Paragraph 1 (JP)</label>
+                            <textarea
+                              rows={3}
+                              value={corePages.about?.jp?.p1 || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  about: {
+                                    ...corePages.about,
+                                    jp: { ...corePages.about.jp, p1: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Paragraph 2 (JP)</label>
+                            <textarea
+                              rows={3}
+                              value={corePages.about?.jp?.p2 || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  about: {
+                                    ...corePages.about,
+                                    jp: { ...corePages.about.jp, p2: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">Paragraph 3 (JP)</label>
+                            <textarea
+                              rows={3}
+                              value={corePages.about?.jp?.p3 || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  about: {
+                                    ...corePages.about,
+                                    jp: { ...corePages.about.jp, p3: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs text-zinc-400 mb-1">CTA Button Text (JP)</label>
+                            <input
+                              type="text"
+                              value={corePages.about?.jp?.aboutCta || ''}
+                              onChange={(e) =>
+                                setCorePages({
+                                  ...corePages,
+                                  about: {
+                                    ...corePages.about,
+                                    jp: { ...corePages.about.jp, aboutCta: e.target.value }
+                                  }
+                                })
+                              }
+                              className="w-full bg-zinc-900 border border-white/15 rounded p-2.5 text-sm focus:outline-none focus:border-white"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* HOME PAGE EDITING */}
+                  {coreSubTab === 'home' && (
+                    <div className="border border-white/10 rounded-lg p-5 bg-black/40">
+                      <h3 className="text-sm font-medium mb-4 text-zinc-300">Home Page Hero Subtitle</h3>
+                      <div className="grid md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-xs text-zinc-400 mb-1">English Subtitle</label>
+                          <textarea
+                            rows={3}
+                            value={corePages.home?.en?.heroSubtitle || ''}
+                            onChange={(e) =>
+                              setCorePages({
+                                ...corePages,
+                                home: {
+                                  ...corePages.home,
+                                  en: { ...corePages.home.en, heroSubtitle: e.target.value },
+                                },
+                              })
+                            }
+                            className="w-full bg-zinc-900 border border-white/15 rounded p-3 text-sm focus:outline-none focus:border-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs text-zinc-400 mb-1">Japanese Subtitle (日本語)</label>
+                          <textarea
+                            rows={3}
+                            value={corePages.home?.jp?.heroSubtitle || ''}
+                            onChange={(e) =>
+                              setCorePages({
+                                ...corePages,
+                                home: {
+                                  ...corePages.home,
+                                  jp: { ...corePages.home.jp, heroSubtitle: e.target.value },
+                                },
+                              })
+                            }
+                            className="w-full bg-zinc-900 border border-white/15 rounded p-3 text-sm focus:outline-none focus:border-white"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* SERVICES PAGE EDITING */}
+                  {coreSubTab === 'work' && (
+                    <div className="border border-white/10 rounded-lg p-5 bg-black/40">
+                      <h3 className="text-sm font-medium mb-4 text-zinc-300">Services Page (/work) Header</h3>
+                      <div className="grid md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-xs text-zinc-400 mb-1">English Page Subtitle</label>
+                          <input
+                            type="text"
+                            value={corePages.work?.en?.pageSubtitle || ''}
+                            onChange={(e) =>
+                              setCorePages({
+                                ...corePages,
+                                work: {
+                                  ...corePages.work,
+                                  en: { ...corePages.work.en, pageSubtitle: e.target.value },
+                                },
+                              })
+                            }
+                            className="w-full bg-zinc-900 border border-white/15 rounded p-3 text-sm focus:outline-none focus:border-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs text-zinc-400 mb-1">Japanese Page Subtitle (日本語)</label>
+                          <input
+                            type="text"
+                            value={corePages.work?.jp?.pageSubtitle || ''}
+                            onChange={(e) =>
+                              setCorePages({
+                                ...corePages,
+                                work: {
+                                  ...corePages.work,
+                                  jp: { ...corePages.work.jp, pageSubtitle: e.target.value },
+                                },
+                              })
+                            }
+                            className="w-full bg-zinc-900 border border-white/15 rounded p-3 text-sm focus:outline-none focus:border-white"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
 
+            {/* Custom Dynamic Pages Section */}
             <div className="bg-zinc-900/60 border border-white/10 rounded-xl p-6">
               <div className="flex justify-between items-center mb-6">
                 <div>
