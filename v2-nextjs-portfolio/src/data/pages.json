@@ -23,65 +23,7 @@
         "pageTitle": "サービス内容",
         "pageSubtitle": "高品質な3D環境デザインおよび製品レンダリング。"
       }
-    },
-    "about": {
-      "en": {
-        "aboutTitle": "About Ukiyo",
-        "missionTitle": "Bringing Imagination to Life",
-        "p1": "Based in India, Ukiyo Digital is a creative studio born out of a profound passion for 3D art and visual storytelling. We founded this studio with a singular mission: to make premium 3D services accessible to everyone, regardless of where they are in the world.",
-        "p2": "We believe that distance or technical barriers should never prevent a great idea from being seen. Whether you are an architect visualizing a new space, a director storyboarding a film, or a brand launching a product, we are here to ensure your imagination comes to real life in stunning, high-fidelity detail.",
-        "p3": "In Japanese art, Ukiyo refers to the \"floating world\"—the beauty of a fleeting moment. Our goal is to capture those exact moments for you, building living, breathing digital realities that leave a lasting impression.",
-        "aboutCta": "START A PROJECT",
-        "aboutImage": "/assets/about-image.png"
-      },
-      "jp": {
-        "aboutTitle": "Ukiyoについて",
-        "missionTitle": "想像を現実に",
-        "p1": "インドを拠点とするUkiyo Digitalは、3Dアートとビジュアルストーリーテリングへの深い情熱から生まれたクリエイティブスタジオです。私たちは、世界中の誰もがプレミアムな3Dサービスを利用できるようにするという、たった一つの使命を持ってこのスタジオを設立しました。",
-        "p2": "距離や技術的な障壁が、素晴らしいアイデアの妨げになってはならないと私たちは信じています。新しい空間を視覚化する建築家、映画の絵コンテを描く監督、製品を発売するブランドなど、お客様の想像力が驚くほど高精細なディテールで「現実」になるようサポートします。",
-        "p3": "日本美術における「浮世」とは、儚い瞬間の美しさを意味します。私たちの目標は、まさにその瞬間をあなたのために捉え、記憶に残る、息づくデジタルリアリティを構築することです。",
-        "aboutCta": "プロジェクトを始める",
-        "aboutImage": "/assets/about-image.png"
-      }
-    },
-    "contact": {
-      "en": {
-        "contactTitle": "Get in Touch",
-        "contactText": "Ready to capture your fleeting moment? Let's build something beautiful.",
-        "contactName": "Name",
-        "contactEmail": "Email",
-        "contactMessage": "Project Details...",
-        "contactSend": "SEND MESSAGE",
-        "formspreeUrl": "https://formspree.io/f/xvznvwzk"
-      },
-      "jp": {
-        "contactTitle": "お問い合わせ",
-        "contactText": "あなたの「一瞬」を形にする準備はできましたか？美しいものを共に創り上げましょう。",
-        "contactName": "お名前",
-        "contactEmail": "メールアドレス",
-        "contactMessage": "プロジェクトの詳細...",
-        "contactSend": "メッセージを送信",
-        "formspreeUrl": "https://formspree.io/f/xvznvwzk"
-      }
     }
   },
-  "custom": [
-    {
-      "slug": "studio-story",
-      "translations": {
-        "en": {
-          "title": "Studio Story & Philosophy",
-          "subtitle": "Crafting digital experiences with precision and passion.",
-          "content": "Ukiyo Digital was founded on the belief that digital art can transcend static boundaries. We combine state-of-the-art 3D rendering with immersive storytelling to create environments and products that inspire."
-        },
-        "jp": {
-          "title": "スタジオの歩みと理念",
-          "subtitle": "情熱と精度で創り上げるデジタル体験。",
-          "content": "Ukiyo Digitalは、デジタルアートが静的な境界を超えることができるという信念のもと設立されました。最先端の3Dレンダリングと没入型のストーリーテリングを組み合わせ、見る人を魅了する環境や製品を創り出しています。"
-        }
-      },
-      "bannerImage": "/assets/environmentrenders/env-1.jpg",
-      "createdAt": "2026-08-02"
-    }
-  ]
+  "custom": []
 }
