@@ -23,7 +23,7 @@ export default function CategoryClient({ category }: { category: string }) {
             currentProjects = data.projects;
           }
         }
-      } catch (e) {}
+      } catch (e) { }
 
       const storedProjects = localStorage.getItem('ukiyo_projects');
       if (storedProjects) {
@@ -106,12 +106,12 @@ export default function CategoryClient({ category }: { category: string }) {
             <FadeIn key={p.id} delay={150}>
               <Link href={`/work/${category}/${p.id}`} className="group relative overflow-hidden border border-white/10 hover:border-white/30 transition duration-500 bg-[#0f0f0f] block">
                 <div className="w-full bg-zinc-900 border border-white/10">
-                  <Image 
-                    src={p.image} 
-                    alt={projectTitle} 
+                  <Image
+                    src={p.image}
+                    alt={projectTitle}
                     width={1200}
                     height={800}
-                    className="w-full h-auto object-cover opacity-90 hover:opacity-100 transition duration-500" 
+                    className="w-full h-auto object-cover opacity-90 hover:opacity-100 transition duration-500"
                   />
                 </div>
               </Link>
