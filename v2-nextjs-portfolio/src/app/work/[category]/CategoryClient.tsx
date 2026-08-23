@@ -13,22 +13,36 @@ export default function CategoryClient({ category }: { category: string }) {
   const [projectsList, setProjectsList] = useState<any[]>(defaultProjectsData);
 
   useEffect(() => {
-    const storedProjects = localStorage.getItem('ukiyo_projects');
-    if (storedProjects) {
+    const loadProjects = async () => {
+      let currentProjects = defaultProjectsData;
       try {
-        const parsed = JSON.parse(storedProjects);
-        if (Array.isArray(parsed)) {
-          const mergedMap = new Map<string, any>();
-          defaultProjectsData.forEach((p: any) => mergedMap.set(p.id, p));
-          parsed.forEach((p: any) => mergedMap.set(p.id, p));
-          setProjectsList(Array.from(mergedMap.values()));
-          return;
+        const res = await fetch('/api/save-data', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.projects && Array.isArray(data.projects) && data.projects.length > 0) {
+            currentProjects = data.projects;
+          }
         }
-      } catch (e) {
-        console.error('Failed to parse ukiyo_projects from localStorage', e);
+      } catch (e) {}
+
+      const storedProjects = localStorage.getItem('ukiyo_projects');
+      if (storedProjects) {
+        try {
+          const parsed = JSON.parse(storedProjects);
+          if (Array.isArray(parsed)) {
+            const mergedMap = new Map<string, any>();
+            currentProjects.forEach((p: any) => mergedMap.set(p.id, p));
+            parsed.forEach((p: any) => mergedMap.set(p.id, p));
+            currentProjects = Array.from(mergedMap.values());
+          }
+        } catch (e) {
+          console.error('Failed to parse ukiyo_projects from localStorage', e);
+        }
       }
-    }
-    setProjectsList(defaultProjectsData);
+      setProjectsList(currentProjects);
+    };
+
+    loadProjects();
   }, []);
 
   const categoryData = {

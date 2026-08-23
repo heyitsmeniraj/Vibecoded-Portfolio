@@ -35,3 +35,24 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
   }
 }
+
+export async function GET() {
+  try {
+    const projectsPath = path.join(process.cwd(), 'src', 'data', 'projects.json');
+    const pagesPath = path.join(process.cwd(), 'src', 'data', 'pages.json');
+
+    let projects = [];
+    let pages = { core: {}, custom: [] };
+
+    if (fs.existsSync(projectsPath)) {
+      projects = JSON.parse(fs.readFileSync(projectsPath, 'utf-8'));
+    }
+    if (fs.existsSync(pagesPath)) {
+      pages = JSON.parse(fs.readFileSync(pagesPath, 'utf-8'));
+    }
+
+    return NextResponse.json({ success: true, projects, pages });
+  } catch (error: any) {
+    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+  }
+}

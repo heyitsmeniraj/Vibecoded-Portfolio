@@ -31,27 +31,40 @@ export default function CustomPageClient({ slug }: { slug: string }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Read from localStorage if available, or fall back to defaultPagesData
-    const storedPages = localStorage.getItem('ukiyo_pages');
-    let customList: CustomPageData[] = (defaultPagesData.custom || []) as CustomPageData[];
+    const loadCustomPage = async () => {
+      let customList: CustomPageData[] = (defaultPagesData.custom || []) as CustomPageData[];
 
-    if (storedPages) {
       try {
-        const parsed = JSON.parse(storedPages);
-        if (parsed.custom && Array.isArray(parsed.custom)) {
-          const mergedMap = new Map<string, CustomPageData>();
-          customList.forEach(p => mergedMap.set(p.slug, p));
-          parsed.custom.forEach((p: CustomPageData) => mergedMap.set(p.slug, p));
-          customList = Array.from(mergedMap.values());
+        const res = await fetch('/api/save-data', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.pages?.custom && Array.isArray(data.pages.custom) && data.pages.custom.length > 0) {
+            customList = data.pages.custom;
+          }
         }
       } catch (e) {}
-    }
 
-    const found = customList.find(p => p.slug === slug);
-    if (found) {
-      setPage(found);
-    }
-    setLoading(false);
+      const storedPages = localStorage.getItem('ukiyo_pages');
+      if (storedPages) {
+        try {
+          const parsed = JSON.parse(storedPages);
+          if (parsed.custom && Array.isArray(parsed.custom)) {
+            const mergedMap = new Map<string, CustomPageData>();
+            customList.forEach(p => mergedMap.set(p.slug, p));
+            parsed.custom.forEach((p: CustomPageData) => mergedMap.set(p.slug, p));
+            customList = Array.from(mergedMap.values());
+          }
+        } catch (e) {}
+      }
+
+      const found = customList.find(p => p.slug === slug || p.slug?.toLowerCase() === slug?.toLowerCase());
+      if (found) {
+        setPage(found);
+      }
+      setLoading(false);
+    };
+
+    loadCustomPage();
   }, [slug]);
 
   if (loading) {
