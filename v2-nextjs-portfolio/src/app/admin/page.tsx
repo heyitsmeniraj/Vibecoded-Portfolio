@@ -219,10 +219,19 @@ export default function AdminDashboard() {
     showToast('Media item deleted', 'info');
   };
 
-  // Save Projects to LocalStorage
-  const saveProjectsState = (newProjects: Project[]) => {
+  // Save Projects to LocalStorage & Disk via API
+  const saveProjectsState = async (newProjects: Project[]) => {
     setProjects(newProjects);
     localStorage.setItem('ukiyo_projects', JSON.stringify(newProjects));
+    try {
+      await fetch('/api/save-data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ projects: newProjects })
+      });
+    } catch (e) {
+      console.warn('Could not save projects to disk via API:', e);
+    }
   };
 
   const handleSaveProject = (e: React.FormEvent) => {
@@ -242,7 +251,7 @@ export default function AdminDashboard() {
     }
 
     saveProjectsState(updatedProjects);
-    showToast(`Project "${editingProject.id}" saved!`, 'success');
+    showToast(`Project "${editingProject.id}" saved to disk & ready for commit!`, 'success');
     setIsProjectModalOpen(false);
     setEditingProject(null);
   };
@@ -283,11 +292,20 @@ export default function AdminDashboard() {
     setIsProjectModalOpen(true);
   };
 
-  // Save Pages State
-  const savePagesState = (newCore: CorePagesData, newCustom: CustomPage[]) => {
+  // Save Pages State to LocalStorage & Disk via API
+  const savePagesState = async (newCore: CorePagesData, newCustom: CustomPage[]) => {
     setCorePages(newCore);
     setCustomPages(newCustom);
     localStorage.setItem('ukiyo_pages', JSON.stringify({ core: newCore, custom: newCustom }));
+    try {
+      await fetch('/api/save-data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ corePages: newCore, customPages: newCustom })
+      });
+    } catch (e) {
+      console.warn('Could not save pages to disk via API:', e);
+    }
   };
 
   const handleSaveCorePages = () => {
@@ -345,6 +363,66 @@ export default function AdminDashboard() {
       },
     });
     setIsPageModalOpen(true);
+  };
+
+  const updateEditingProjectEn = (field: string, val: string) => {
+    if (!editingProject) return;
+    const currentTrans = editingProject.translations || {
+      en: { projectTitle: '', projectDesc: '', softwareTitle: 'SOFTWARE & TOOLS', softwareList: '', nextTitle: 'YOU MAY ALSO LIKE', nextProject: 'Product Visualization →' },
+      jp: { projectTitle: '', projectDesc: '', softwareTitle: '使用ソフトウェア・ツール', softwareList: '', nextTitle: 'こちらもおすすめ', nextProject: '製品ビジュアライゼーション →' }
+    };
+    setEditingProject({
+      ...editingProject,
+      translations: {
+        ...currentTrans,
+        en: { ...currentTrans.en, [field]: val }
+      }
+    });
+  };
+
+  const updateEditingProjectJp = (field: string, val: string) => {
+    if (!editingProject) return;
+    const currentTrans = editingProject.translations || {
+      en: { projectTitle: '', projectDesc: '', softwareTitle: 'SOFTWARE & TOOLS', softwareList: '', nextTitle: 'YOU MAY ALSO LIKE', nextProject: 'Product Visualization →' },
+      jp: { projectTitle: '', projectDesc: '', softwareTitle: '使用ソフトウェア・ツール', softwareList: '', nextTitle: 'こちらもおすすめ', nextProject: '製品ビジュアライゼーション →' }
+    };
+    setEditingProject({
+      ...editingProject,
+      translations: {
+        ...currentTrans,
+        jp: { ...currentTrans.jp, [field]: val }
+      }
+    });
+  };
+
+  const updateEditingPageEn = (field: string, val: string) => {
+    if (!editingPage) return;
+    const currentTrans = editingPage.translations || {
+      en: { title: '', subtitle: '', content: '' },
+      jp: { title: '', subtitle: '', content: '' }
+    };
+    setEditingPage({
+      ...editingPage,
+      translations: {
+        ...currentTrans,
+        en: { ...currentTrans.en, [field]: val }
+      }
+    });
+  };
+
+  const updateEditingPageJp = (field: string, val: string) => {
+    if (!editingPage) return;
+    const currentTrans = editingPage.translations || {
+      en: { title: '', subtitle: '', content: '' },
+      jp: { title: '', subtitle: '', content: '' }
+    };
+    setEditingPage({
+      ...editingPage,
+      translations: {
+        ...currentTrans,
+        jp: { ...currentTrans.jp, [field]: val }
+      }
+    });
   };
 
   // Download JSON files export
@@ -1563,15 +1641,7 @@ export default function AdminDashboard() {
                   <input
                     type="text"
                     value={editingProject.translations?.en?.projectTitle || ''}
-                    onChange={(e) =>
-                      setEditingProject({
-                        ...editingProject,
-                        translations: {
-                          ...editingProject.translations!,
-                          en: { ...editingProject.translations?.en!, projectTitle: e.target.value },
-                        },
-                      })
-                    }
+                    onChange={(e) => updateEditingProjectEn('projectTitle', e.target.value)}
                     className="w-full bg-zinc-900 border border-white/15 rounded p-2 text-sm focus:outline-none focus:border-white"
                   />
                 </div>
@@ -1580,15 +1650,7 @@ export default function AdminDashboard() {
                   <textarea
                     rows={3}
                     value={editingProject.translations?.en?.projectDesc || ''}
-                    onChange={(e) =>
-                      setEditingProject({
-                        ...editingProject,
-                        translations: {
-                          ...editingProject.translations!,
-                          en: { ...editingProject.translations?.en!, projectDesc: e.target.value },
-                        },
-                      })
-                    }
+                    onChange={(e) => updateEditingProjectEn('projectDesc', e.target.value)}
                     className="w-full bg-zinc-900 border border-white/15 rounded p-2 text-sm focus:outline-none focus:border-white"
                   />
                 </div>
@@ -1597,15 +1659,7 @@ export default function AdminDashboard() {
                   <input
                     type="text"
                     value={editingProject.translations?.en?.softwareList || ''}
-                    onChange={(e) =>
-                      setEditingProject({
-                        ...editingProject,
-                        translations: {
-                          ...editingProject.translations!,
-                          en: { ...editingProject.translations?.en!, softwareList: e.target.value },
-                        },
-                      })
-                    }
+                    onChange={(e) => updateEditingProjectEn('softwareList', e.target.value)}
                     className="w-full bg-zinc-900 border border-white/15 rounded p-2 text-sm focus:outline-none focus:border-white"
                   />
                 </div>
@@ -1619,15 +1673,7 @@ export default function AdminDashboard() {
                   <input
                     type="text"
                     value={editingProject.translations?.jp?.projectTitle || ''}
-                    onChange={(e) =>
-                      setEditingProject({
-                        ...editingProject,
-                        translations: {
-                          ...editingProject.translations!,
-                          jp: { ...editingProject.translations?.jp!, projectTitle: e.target.value },
-                        },
-                      })
-                    }
+                    onChange={(e) => updateEditingProjectJp('projectTitle', e.target.value)}
                     className="w-full bg-zinc-900 border border-white/15 rounded p-2 text-sm focus:outline-none focus:border-white"
                   />
                 </div>
@@ -1636,15 +1682,7 @@ export default function AdminDashboard() {
                   <textarea
                     rows={3}
                     value={editingProject.translations?.jp?.projectDesc || ''}
-                    onChange={(e) =>
-                      setEditingProject({
-                        ...editingProject,
-                        translations: {
-                          ...editingProject.translations!,
-                          jp: { ...editingProject.translations?.jp!, projectDesc: e.target.value },
-                        },
-                      })
-                    }
+                    onChange={(e) => updateEditingProjectJp('projectDesc', e.target.value)}
                     className="w-full bg-zinc-900 border border-white/15 rounded p-2 text-sm focus:outline-none focus:border-white"
                   />
                 </div>
@@ -1725,15 +1763,7 @@ export default function AdminDashboard() {
                   <input
                     type="text"
                     value={editingPage.translations?.en?.title || ''}
-                    onChange={(e) =>
-                      setEditingPage({
-                        ...editingPage,
-                        translations: {
-                          ...editingPage.translations!,
-                          en: { ...editingPage.translations?.en!, title: e.target.value },
-                        },
-                      })
-                    }
+                    onChange={(e) => updateEditingPageEn('title', e.target.value)}
                     className="w-full bg-zinc-900 border border-white/15 rounded p-2 text-sm focus:outline-none focus:border-white"
                   />
                 </div>
@@ -1742,15 +1772,7 @@ export default function AdminDashboard() {
                   <input
                     type="text"
                     value={editingPage.translations?.en?.subtitle || ''}
-                    onChange={(e) =>
-                      setEditingPage({
-                        ...editingPage,
-                        translations: {
-                          ...editingPage.translations!,
-                          en: { ...editingPage.translations?.en!, subtitle: e.target.value },
-                        },
-                      })
-                    }
+                    onChange={(e) => updateEditingPageEn('subtitle', e.target.value)}
                     className="w-full bg-zinc-900 border border-white/15 rounded p-2 text-sm focus:outline-none focus:border-white"
                   />
                 </div>
@@ -1759,15 +1781,7 @@ export default function AdminDashboard() {
                   <textarea
                     rows={5}
                     value={editingPage.translations?.en?.content || ''}
-                    onChange={(e) =>
-                      setEditingPage({
-                        ...editingPage,
-                        translations: {
-                          ...editingPage.translations!,
-                          en: { ...editingPage.translations?.en!, content: e.target.value },
-                        },
-                      })
-                    }
+                    onChange={(e) => updateEditingPageEn('content', e.target.value)}
                     className="w-full bg-zinc-900 border border-white/15 rounded p-2 text-sm focus:outline-none focus:border-white"
                   />
                 </div>
@@ -1781,15 +1795,7 @@ export default function AdminDashboard() {
                   <input
                     type="text"
                     value={editingPage.translations?.jp?.title || ''}
-                    onChange={(e) =>
-                      setEditingPage({
-                        ...editingPage,
-                        translations: {
-                          ...editingPage.translations!,
-                          jp: { ...editingPage.translations?.jp!, title: e.target.value },
-                        },
-                      })
-                    }
+                    onChange={(e) => updateEditingPageJp('title', e.target.value)}
                     className="w-full bg-zinc-900 border border-white/15 rounded p-2 text-sm focus:outline-none focus:border-white"
                   />
                 </div>
@@ -1798,15 +1804,7 @@ export default function AdminDashboard() {
                   <input
                     type="text"
                     value={editingPage.translations?.jp?.subtitle || ''}
-                    onChange={(e) =>
-                      setEditingPage({
-                        ...editingPage,
-                        translations: {
-                          ...editingPage.translations!,
-                          jp: { ...editingPage.translations?.jp!, subtitle: e.target.value },
-                        },
-                      })
-                    }
+                    onChange={(e) => updateEditingPageJp('subtitle', e.target.value)}
                     className="w-full bg-zinc-900 border border-white/15 rounded p-2 text-sm focus:outline-none focus:border-white"
                   />
                 </div>
@@ -1815,15 +1813,7 @@ export default function AdminDashboard() {
                   <textarea
                     rows={5}
                     value={editingPage.translations?.jp?.content || ''}
-                    onChange={(e) =>
-                      setEditingPage({
-                        ...editingPage,
-                        translations: {
-                          ...editingPage.translations!,
-                          jp: { ...editingPage.translations?.jp!, content: e.target.value },
-                        },
-                      })
-                    }
+                    onChange={(e) => updateEditingPageJp('content', e.target.value)}
                     className="w-full bg-zinc-900 border border-white/15 rounded p-2 text-sm focus:outline-none focus:border-white"
                   />
                 </div>

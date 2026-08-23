@@ -1,28 +1,29 @@
 "use client";
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
 import FadeIn from '@/components/FadeIn';
+import defaultPagesData from '@/data/pages.json';
 
 export default function Home() {
   const { lang } = useLanguage();
-  
-  const t = {
-    en: {
-      heroSubtitle: "In Japanese art, Ukiyo refers to the 'floating world'—the beauty of a fleeting moment. At Ukiyo Digital, we capture those moments.",
-      ctaServices: "VIEW OUR WORK",
-      galleryTitle: "SELECTED RENDERS",
-      galleryLink: "View All →"
-    },
-    jp: {
-      heroSubtitle: "日本美術において「浮世」とは「儚い世界」、つまり一瞬の美しさを意味します。Ukiyo Digitalでは、その瞬間をデジタルで表現します。",
-      ctaServices: "制作実績を見る",
-      galleryTitle: "厳選されたレンダリング",
-      galleryLink: "すべて見る →"
+  const [homeData, setHomeData] = useState(defaultPagesData.core.home);
+
+  useEffect(() => {
+    const storedPages = localStorage.getItem('ukiyo_pages');
+    if (storedPages) {
+      try {
+        const parsed = JSON.parse(storedPages);
+        if (parsed.core && parsed.core.home) {
+          setHomeData(parsed.core.home);
+        }
+      } catch (e) {}
     }
-  };
+  }, []);
+
+  const t = homeData[lang as keyof typeof homeData] || homeData.en;
 
   return (
     <>
@@ -42,13 +43,13 @@ export default function Home() {
 
         <FadeIn delay={300}>
           <p className="max-w-2xl text-lg md:text-xl text-zinc-400 font-light leading-relaxed transition-opacity duration-300">
-            {t[lang].heroSubtitle}
+            {t.heroSubtitle}
           </p>
         </FadeIn>
         
         <FadeIn delay={450}>
           <Link href="/work" className="mt-12 inline-block px-8 py-3 border border-white/30 text-sm tracking-widest hover:bg-white hover:text-black transition duration-300">
-            {t[lang].ctaServices}
+            {t.ctaServices}
           </Link>
         </FadeIn>
       </section>
@@ -56,8 +57,8 @@ export default function Home() {
       <section className="py-24 border-t border-white/5 overflow-hidden">
         <FadeIn>
           <div className="px-6 md:px-12 mb-10 max-w-7xl mx-auto flex justify-between items-end">
-            <h2 className="text-xs tracking-[0.3em] text-zinc-500 transition-opacity duration-300">{t[lang].galleryTitle}</h2>
-            <Link href="/work" className="text-sm font-light hover:text-zinc-400 transition-opacity duration-300">{t[lang].galleryLink}</Link>
+            <h2 className="text-xs tracking-[0.3em] text-zinc-500 transition-opacity duration-300">{t.galleryTitle}</h2>
+            <Link href="/work" className="text-sm font-light hover:text-zinc-400 transition-opacity duration-300">{t.galleryLink}</Link>
           </div>
           
           <div className="w-full relative">

@@ -1,7 +1,7 @@
 import CustomPageClient from './CustomPageClient';
 import pagesData from '@/data/pages.json';
 
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   const customPages = pagesData.custom || [];

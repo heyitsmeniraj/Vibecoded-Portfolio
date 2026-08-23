@@ -1,24 +1,56 @@
 "use client";
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import FadeIn from '@/components/FadeIn';
-import projectsData from '@/data/projects.json';
+import defaultProjectsData from '@/data/projects.json';
 
 export default function ProjectClient({ id, category }: { id: string, category: string }) {
   const { lang } = useLanguage();
-  const project = projectsData.find(p => p.id === id && p.category === category);
+  const [projectsList, setProjectsList] = useState<any[]>(defaultProjectsData);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    const storedProjects = localStorage.getItem('ukiyo_projects');
+    if (storedProjects) {
+      try {
+        const parsed = JSON.parse(storedProjects);
+        if (Array.isArray(parsed)) {
+          setProjectsList(parsed);
+        }
+      } catch (e) {
+        console.error('Failed to parse ukiyo_projects from localStorage', e);
+      }
+    }
+    setIsLoaded(true);
+  }, []);
+
+  const project = projectsList.find(p => p.id === id && p.category === category);
 
   if (!project) {
+    if (!isLoaded) {
+      return (
+        <div className="min-h-[70vh] flex items-center justify-center text-zinc-500 font-light">
+          <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-white mb-4"></div>
+        </div>
+      );
+    }
     notFound();
   }
 
   const { translations, image, nextProjectLink } = project;
-  const t = translations[lang as keyof typeof translations];
-  const enTranslations = translations.en;
+  const t = (translations && translations[lang as keyof typeof translations]) || translations?.en || {
+    projectTitle: '',
+    projectDesc: '',
+    softwareTitle: 'SOFTWARE & TOOLS',
+    softwareList: '',
+    nextTitle: 'YOU MAY ALSO LIKE',
+    nextProject: ''
+  };
+  const enTranslations = translations?.en || t;
 
   return (
     <>
@@ -53,7 +85,7 @@ export default function ProjectClient({ id, category }: { id: string, category: 
       <section className="py-20 px-6 md:px-12 border-t border-white/5 bg-white/5 text-center">
         <FadeIn>
           <h3 className="text-xs tracking-[0.3em] text-zinc-500 mb-8 transition-opacity duration-300">{t.nextTitle}</h3>
-          <Link href={nextProjectLink} className="inline-block group">
+          <Link href={nextProjectLink || '/work'} className="inline-block group">
             <h4 className="text-2xl md:text-4xl font-light group-hover:text-zinc-400 transition duration-300">
               {t.nextProject}
             </h4>

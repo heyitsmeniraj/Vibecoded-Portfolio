@@ -1,15 +1,30 @@
 "use client";
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import FadeIn from '@/components/FadeIn';
-import projectsData from '@/data/projects.json';
+import defaultProjectsData from '@/data/projects.json';
 
 export default function CategoryClient({ category }: { category: string }) {
   const { lang } = useLanguage();
+  const [projectsList, setProjectsList] = useState<any[]>(defaultProjectsData);
+
+  useEffect(() => {
+    const storedProjects = localStorage.getItem('ukiyo_projects');
+    if (storedProjects) {
+      try {
+        const parsed = JSON.parse(storedProjects);
+        if (Array.isArray(parsed)) {
+          setProjectsList(parsed);
+        }
+      } catch (e) {
+        console.error('Failed to parse ukiyo_projects from localStorage', e);
+      }
+    }
+  }, []);
 
   const categoryData = {
     'environment-design': {
@@ -52,7 +67,7 @@ export default function CategoryClient({ category }: { category: string }) {
 
   const catData = categoryData[category as keyof typeof categoryData];
   const t = catData[lang];
-  const projects = projectsData.filter(p => p.category === category);
+  const projects = projectsList.filter(p => p.category === category);
 
   return (
     <>
@@ -66,21 +81,24 @@ export default function CategoryClient({ category }: { category: string }) {
       </section>
 
       <section className="px-6 md:px-12 max-w-7xl mx-auto mb-32 space-y-8">
-        {projects.map((p) => (
-          <FadeIn key={p.id} delay={150}>
-            <Link href={`/work/${category}/${p.id}`} className="group relative overflow-hidden border border-white/10 hover:border-white/30 transition duration-500 bg-[#0f0f0f] block">
-              <div className="w-full bg-zinc-900 border border-white/10">
-                <Image 
-                  src={p.image} 
-                  alt={p.translations.en.projectTitle} 
-                  width={1200}
-                  height={800}
-                  className="w-full h-auto object-cover opacity-90 hover:opacity-100 transition duration-500" 
-                />
-              </div>
-            </Link>
-          </FadeIn>
-        ))}
+        {projects.map((p: any) => {
+          const projectTitle = p.translations?.[lang]?.projectTitle || p.translations?.en?.projectTitle || p.id;
+          return (
+            <FadeIn key={p.id} delay={150}>
+              <Link href={`/work/${category}/${p.id}`} className="group relative overflow-hidden border border-white/10 hover:border-white/30 transition duration-500 bg-[#0f0f0f] block">
+                <div className="w-full bg-zinc-900 border border-white/10">
+                  <Image 
+                    src={p.image} 
+                    alt={projectTitle} 
+                    width={1200}
+                    height={800}
+                    className="w-full h-auto object-cover opacity-90 hover:opacity-100 transition duration-500" 
+                  />
+                </div>
+              </Link>
+            </FadeIn>
+          );
+        })}
       </section>
 
       <section className="py-20 px-6 md:px-12 border-t border-white/5 bg-white/5 text-center">
