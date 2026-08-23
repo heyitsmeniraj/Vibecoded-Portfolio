@@ -33,13 +33,16 @@ export default function CustomPageClient({ slug }: { slug: string }) {
   useEffect(() => {
     // Read from localStorage if available, or fall back to defaultPagesData
     const storedPages = localStorage.getItem('ukiyo_pages');
-    let customList: CustomPageData[] = defaultPagesData.custom as CustomPageData[];
+    let customList: CustomPageData[] = (defaultPagesData.custom || []) as CustomPageData[];
 
     if (storedPages) {
       try {
         const parsed = JSON.parse(storedPages);
         if (parsed.custom && Array.isArray(parsed.custom)) {
-          customList = parsed.custom;
+          const mergedMap = new Map<string, CustomPageData>();
+          customList.forEach(p => mergedMap.set(p.slug, p));
+          parsed.custom.forEach((p: CustomPageData) => mergedMap.set(p.slug, p));
+          customList = Array.from(mergedMap.values());
         }
       } catch (e) {}
     }

@@ -121,7 +121,15 @@ export default function AdminDashboard() {
     // Load projects
     const storedProjects = localStorage.getItem('ukiyo_projects');
     if (storedProjects) {
-      try { setProjects(JSON.parse(storedProjects)); } catch (e) { setProjects(defaultProjectsData as Project[]); }
+      try {
+        const parsed = JSON.parse(storedProjects);
+        const mergedMap = new Map<string, Project>();
+        (defaultProjectsData as Project[]).forEach((p) => mergedMap.set(p.id, p));
+        parsed.forEach((p: Project) => mergedMap.set(p.id, p));
+        setProjects(Array.from(mergedMap.values()));
+      } catch (e) {
+        setProjects(defaultProjectsData as Project[]);
+      }
     } else {
       setProjects(defaultProjectsData as Project[]);
     }
@@ -132,7 +140,12 @@ export default function AdminDashboard() {
       try {
         const parsed = JSON.parse(storedPages);
         if (parsed.core) setCorePages(parsed.core);
-        if (parsed.custom) setCustomPages(parsed.custom);
+        if (parsed.custom) {
+          const mergedMap = new Map<string, CustomPage>();
+          ((defaultPagesData.custom || []) as CustomPage[]).forEach((p) => mergedMap.set(p.slug, p));
+          parsed.custom.forEach((p: CustomPage) => mergedMap.set(p.slug, p));
+          setCustomPages(Array.from(mergedMap.values()));
+        }
       } catch (e) {}
     } else {
       setCorePages(defaultPagesData.core as unknown as CorePagesData);

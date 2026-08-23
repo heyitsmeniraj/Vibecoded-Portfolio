@@ -1,6 +1,8 @@
 import ProjectClient from './ProjectClient';
 import projectsData from '@/data/projects.json';
 
+export const dynamicParams = true;
+
 export function generateStaticParams() {
   return projectsData.map((project) => ({
     category: project.category,

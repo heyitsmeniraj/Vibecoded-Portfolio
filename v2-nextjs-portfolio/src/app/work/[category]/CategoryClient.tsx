@@ -18,12 +18,17 @@ export default function CategoryClient({ category }: { category: string }) {
       try {
         const parsed = JSON.parse(storedProjects);
         if (Array.isArray(parsed)) {
-          setProjectsList(parsed);
+          const mergedMap = new Map<string, any>();
+          defaultProjectsData.forEach((p: any) => mergedMap.set(p.id, p));
+          parsed.forEach((p: any) => mergedMap.set(p.id, p));
+          setProjectsList(Array.from(mergedMap.values()));
+          return;
         }
       } catch (e) {
         console.error('Failed to parse ukiyo_projects from localStorage', e);
       }
     }
+    setProjectsList(defaultProjectsData);
   }, []);
 
   const categoryData = {
