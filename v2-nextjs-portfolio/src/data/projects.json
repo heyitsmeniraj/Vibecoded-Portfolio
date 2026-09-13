@@ -1,5 +1,28 @@
 [
   {
+    "id": "pv8",
+    "category": "product-visualization",
+    "image": "/assets/productrenders/env-8.jpg",
+    "nextProjectLink": "/work/product-visualization",
+    "translations": {
+      "en": {
+        "projectTitle": "Wooden Plate",
+        "projectDesc": "Wooden plate render study.",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "YOU MAY ALSO LIKE",
+        "nextProject": "Product Visualization →"
+      },
+      "jp": {
+        "projectTitle": "木製プレート",
+        "projectDesc": "木製プレートのレンダリング・スタディ",
+        "softwareTitle": "使用ソフトウェア・ツール",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "こちらもおすすめ",
+        "nextProject": "製品ビジュアライゼーション →"
+      }
+    }
+  },
+  {
     "id": "pv7",
     "category": "product-visualization",
     "image": "/assets/productrenders/env-7.jpg",
