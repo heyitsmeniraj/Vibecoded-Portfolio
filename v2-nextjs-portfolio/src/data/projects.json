@@ -1,5 +1,29 @@
 [
   {
+    "id": "pv9",
+    "category": "product-visualization",
+    "image": "/assets/productrenders/env-9.png",
+    "nextProjectLink": "/work/product-visualization",
+    "translations": {
+      "en": {
+        "projectTitle": "Multi Material Mug",
+        "projectDesc": "Multi material render study of a mug.",
+        "softwareTitle": "SOFTWARE & TOOLS",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "YOU MAY ALSO LIKE",
+        "nextProject": "Product Visualization →"
+      },
+      "jp": {
+        "projectTitle": "マルチマテリアルマグカップ",
+        "projectDesc": "マグカップのマルチマテリアルレンダリング・スタディ",
+        "softwareTitle": "使用ソフトウェア・ツール",
+        "softwareList": "Blender  •  Affinity",
+        "nextTitle": "こちらもおすすめ",
+        "nextProject": "製品ビジュアライゼーション →"
+      }
+    }
+  },
+  {
     "id": "pv8",
     "category": "product-visualization",
     "image": "/assets/productrenders/env-8.jpg",
