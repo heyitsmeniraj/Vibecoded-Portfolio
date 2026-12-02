@@ -19,7 +19,7 @@ export default function Services() {
         if (parsed.core && parsed.core.work) {
           setWorkData(parsed.core.work);
         }
-      } catch (e) {}
+      } catch (e) { }
     }
   }, []);
 
@@ -33,13 +33,17 @@ export default function Services() {
       proj1Title: "Environment Design",
       proj1Desc: "Crafting immersive, high-fidelity 3D spaces.",
       proj2Title: "Product Visualization",
-      proj2Desc: "Turning concepts into photorealistic realities."
+      proj2Desc: "Turning concepts into photorealistic realities.",
+      proj3Title: "Architectural Visualization",
+      proj3Desc: "Turning blueprints into warm visions"
     },
     jp: {
       proj1Title: "環境デザイン",
       proj1Desc: "没入感のある高精細な3D空間の制作。",
       proj2Title: "プロダクトビジュアライゼーション",
-      proj2Desc: "コンセプトを写真のようにリアルな現実に変える。"
+      proj2Desc: "コンセプトを写真のようにリアルな現実に変える。",
+      proj3Title: "建築ビジュアライゼーション",
+      proj3Desc: "設計図を、温かみのあるビジョンへと変える"
     }
   };
   const cat = catLabels[lang] || catLabels.en;
@@ -59,7 +63,7 @@ export default function Services() {
 
       <section className="pb-32 px-6 md:px-12 max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-8">
-          
+
           <FadeIn>
             <Link href="/work/environment-design" className="group relative overflow-hidden border border-white/10 hover:border-white/30 transition duration-500 bg-[#0f0f0f] block">
               <div className="h-[400px] w-full overflow-hidden bg-zinc-900 relative">
@@ -84,6 +88,21 @@ export default function Services() {
                 <div>
                   <h3 className="text-2xl mb-2 font-light transition-opacity duration-300">{cat.proj2Title}</h3>
                   <p className="text-zinc-500 font-light text-sm transition-opacity duration-300">{cat.proj2Desc}</p>
+                </div>
+                <span className="text-zinc-600 text-sm font-light tracking-widest">2026</span>
+              </div>
+            </Link>
+          </FadeIn>
+
+          <FadeIn>
+            <Link href="/work/architectural-visualization" className="group relative overflow-hidden border border-white/10 hover:border-white/30 transition duration-500 bg-[#0f0f0f] block">
+              <div className="h-[400px] w-full overflow-hidden bg-zinc-900 relative">
+                <Image src="/assets/architectural-visualization.png" alt={cat.proj3Title} fill className="object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition duration-700 ease-in-out" />
+              </div>
+              <div className="p-8 flex justify-between items-end">
+                <div>
+                  <h3 className="text-2xl mb-2 font-light transition-opacity duration-300">{cat.proj3Title}</h3>
+                  <p className="text-zinc-500 font-light text-sm transition-opacity duration-300">{cat.proj3Desc}</p>
                 </div>
                 <span className="text-zinc-600 text-sm font-light tracking-widest">2026</span>
               </div>

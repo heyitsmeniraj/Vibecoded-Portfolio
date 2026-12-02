@@ -1,5 +1,60 @@
 [
   {
+    "id": "ad2",
+    "category": "architectural-visualization",
+    "image": "/assets/archviz renders/ad2/Office.png",
+    "images": [
+      "/assets/archviz renders/ad2/Office.png"
+    ],
+    "nextProjectLink": "/work/architectural-visualization",
+    "translations": {
+      "en": {
+        "projectTitle": "Modern minimalist office interior",
+        "projectDesc": "Office interior render of a modern minimalist office.",
+        "softwareTitle": "SOFTWARE & TOOLS",
+        "softwareList": "Blender  •  Affinity  •  Higgsfield.ai",
+        "nextTitle": "YOU MAY ALSO LIKE",
+        "nextProject": "Product Visualization →"
+      },
+      "jp": {
+        "projectTitle": "モダンなミニマリストオフィスインテリア",
+        "projectDesc": "モダンでミニマリストなオフィスのインテリアレンダリング",
+        "softwareTitle": "使用ソフトウェア・ツール",
+        "softwareList": "Blender  •  Affinity  •  Higgsfield.ai",
+        "nextTitle": "こちらもおすすめ",
+        "nextProject": "製品ビジュアライゼーション →"
+      }
+    }
+  },
+  {
+    "id": "ad1",
+    "category": "architectural-visualization",
+    "image": "/assets/architectural-visualization.png",
+    "images": [
+      "/assets/archviz renders/ad1/Bedroom.png",
+      "/assets/archviz renders/ad1/Home.png"
+    ],
+    "nextProjectLink": "/work/architectural-visualization",
+    "translations": {
+      "en": {
+        "projectTitle": "Cozy minimalist interior rendering",
+        "projectDesc": "Interior renders of a cozy minimalist home. Includes 4 bedrooms, living room, and kitchen area.",
+        "softwareTitle": "SOFTWARE & TOOLS",
+        "softwareList": "Blender  •  Affinity  •  Higgsfield.ai",
+        "nextTitle": "YOU MAY ALSO LIKE",
+        "nextProject": "Product Visualization →"
+      },
+      "jp": {
+        "projectTitle": "居心地の良いミニマリストインテリアレンダリング",
+        "projectDesc": "居心地の良いミニマリスト住宅のインテリアレンダリング。4つのベッドルーム、リビングルーム、キッチンエリアが含まれています。",
+        "softwareTitle": "使用ソフトウェア・ツール",
+        "softwareList": "Blender  •  Affinity  •  Higgsfield.ai",
+        "nextTitle": "こちらもおすすめ",
+        "nextProject": "製品ビジュアライゼーション →"
+      }
+    }
+  },
+  {
     "id": "pv9",
     "category": "product-visualization",
     "image": "/assets/productrenders/env-9.png",

@@ -77,10 +77,26 @@ export default function CategoryClient({ category }: { category: string }) {
         nextProject: "環境デザイン →",
         nextLink: "/work/environment-design"
       }
+    },
+    'architectural-visualization': {
+      en: {
+        title: "Architectural Visualization",
+        desc: "Turning technical vision into unmistakable clarity. Our photorealistic interior and exterior renders bridge the divide between architectural drawings and client expectations, making design decisions faster and easier.",
+        nextTitle: "YOU MAY ALSO LIKE",
+        nextProject: "Environment Design →",
+        nextLink: "/work/environment-design"
+      },
+      jp: {
+        title: "建築ビジュアライゼーション",
+        desc: "技術的な構想を、誰の目にも明らかな形へと昇華させます。フォトリアルな内外観のレンダリングが、建築図面とクライアントの期待との間のギャップを埋め、設計に関する意思決定をより迅速かつ容易なものにします。",
+        nextTitle: "こちらもおすすめ",
+        nextProject: "環境デザイン →",
+        nextLink: "/work/environment-design"
+      }
     }
   };
 
-  if (category !== 'environment-design' && category !== 'product-visualization') {
+  if (category !== 'environment-design' && category !== 'product-visualization' && category !== 'architectural-visualization') {
     notFound();
   }
 

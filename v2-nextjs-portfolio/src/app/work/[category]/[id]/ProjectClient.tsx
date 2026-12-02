@@ -63,7 +63,11 @@ export default function ProjectClient({ id, category }: { id: string, category: 
     notFound();
   }
 
-  const { translations, image, nextProjectLink } = project;
+  const { translations, image, images, nextProjectLink } = project;
+  const validImages = Array.isArray(images)
+    ? images.filter((src): src is string => typeof src === 'string' && src.trim().length > 0)
+    : [];
+  const projectImages = validImages.length > 0 ? validImages : [image];
   const t = (translations && translations[lang as keyof typeof translations]) || translations?.en || {
     projectTitle: '',
     projectDesc: '',
@@ -85,12 +89,20 @@ export default function ProjectClient({ id, category }: { id: string, category: 
         </FadeIn>
       </section>
 
-      <section className="px-6 md:px-12 max-w-6xl mx-auto mb-16">
-        <FadeIn delay={150}>
-          <div className="w-full bg-zinc-900 border border-white/10 overflow-hidden shadow-2xl relative h-[50vh] md:h-[80vh]">
-            <Image src={image} alt={enTranslations.projectTitle} fill className="object-cover hover:scale-[1.02] transition duration-700 ease-in-out" />
-          </div>
-        </FadeIn>
+      <section className="px-6 md:px-12 max-w-6xl mx-auto mb-16 space-y-8">
+        {projectImages.map((imgSrc, idx) => (
+          <FadeIn key={`${imgSrc}-${idx}`} delay={150 + idx * 100}>
+            <div className="w-full bg-zinc-900 border border-white/10 overflow-hidden shadow-2xl">
+              <Image
+                src={imgSrc}
+                alt={projectImages.length > 1 ? `${enTranslations.projectTitle} ${idx + 1}` : enTranslations.projectTitle}
+                width={1600}
+                height={900}
+                className="w-full h-auto block hover:scale-[1.02] transition duration-700 ease-in-out"
+              />
+            </div>
+          </FadeIn>
+        ))}
       </section>
 
       <section className="px-6 md:px-12 max-w-6xl mx-auto mb-32 text-center">

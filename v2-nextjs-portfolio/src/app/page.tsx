@@ -19,7 +19,7 @@ export default function Home() {
         if (parsed.core && parsed.core.home) {
           setHomeData(parsed.core.home);
         }
-      } catch (e) {}
+      } catch (e) { }
     }
   }, []);
 
@@ -34,7 +34,7 @@ export default function Home() {
             <sup className="absolute top-2 right-0 text-xs md:text-sm text-zinc-400 select-none font-semibold">™</sup>
           </div>
         </FadeIn>
-        
+
         <FadeIn delay={150}>
           <h1 className="text-5xl md:text-8xl font-light tracking-tighter mb-8">
             UKIYO DIGITAL<sup className="text-2xl md:text-4xl text-zinc-400 select-none font-semibold ml-1 align-super">™</sup>
@@ -46,7 +46,7 @@ export default function Home() {
             {t.heroSubtitle}
           </p>
         </FadeIn>
-        
+
         <FadeIn delay={450}>
           <Link href="/work" className="mt-12 inline-block px-8 py-3 border border-white/30 text-sm tracking-widest hover:bg-white hover:text-black transition duration-300">
             {t.ctaServices}
@@ -60,14 +60,14 @@ export default function Home() {
             <h2 className="text-xs tracking-[0.3em] text-zinc-500 transition-opacity duration-300">{t.galleryTitle}</h2>
             <Link href="/work" className="text-sm font-light hover:text-zinc-400 transition-opacity duration-300">{t.galleryLink}</Link>
           </div>
-          
+
           <div className="w-full relative">
             <div className="absolute top-0 left-0 w-24 h-full bg-gradient-to-r from-[#0a0a0a] to-transparent z-10 pointer-events-none"></div>
             <div className="absolute top-0 right-0 w-24 h-full bg-gradient-to-l from-[#0a0a0a] to-transparent z-10 pointer-events-none"></div>
-            
+
             <Link href="/work" className="block">
               <div className="scrolling-wrapper">
-                {[1,2,3,4,5,6,7,8,9, 1,2,3,4,5,6,7,8,9].map((num, i) => (
+                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((num, i) => (
                   <div key={i} className="gallery-item">
                     <Image src={`/assets/gallery/env-${num}.${num === 3 || num === 6 || num === 8 ? 'png' : 'jpg'}`} alt={`Render ${num}`} width={400} height={500} className="w-full h-full object-cover opacity-80 hover:opacity-100 transition duration-500" />
                   </div>

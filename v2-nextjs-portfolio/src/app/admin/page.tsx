@@ -10,6 +10,7 @@ interface Project {
   id: string;
   category: string;
   image: string;
+  images?: string[];
   nextProjectLink: string;
   translations: {
     en: {

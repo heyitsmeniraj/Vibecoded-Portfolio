@@ -3,7 +3,8 @@ import CategoryClient from './CategoryClient';
 export function generateStaticParams() {
   return [
     { category: 'environment-design' },
-    { category: 'product-visualization' }
+    { category: 'product-visualization' },
+    { category: 'architectural-visualization' }
   ];
 }
 
