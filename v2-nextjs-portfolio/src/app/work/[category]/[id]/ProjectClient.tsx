@@ -6,12 +6,14 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import FadeIn from '@/components/FadeIn';
+import ImageLightbox from '@/components/ImageLightbox';
 import defaultProjectsData from '@/data/projects.json';
 
 export default function ProjectClient({ id, category }: { id: string, category: string }) {
   const { lang } = useLanguage();
   const [projectsList, setProjectsList] = useState<any[]>(defaultProjectsData);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useEffect(() => {
     const loadProjects = async () => {
@@ -92,15 +94,28 @@ export default function ProjectClient({ id, category }: { id: string, category: 
       <section className="px-6 md:px-12 max-w-6xl mx-auto mb-16 space-y-8">
         {projectImages.map((imgSrc, idx) => (
           <FadeIn key={`${imgSrc}-${idx}`} delay={150 + idx * 100}>
-            <div className="w-full bg-zinc-900 border border-white/10 overflow-hidden shadow-2xl">
+            <button
+              type="button"
+              onClick={() => setLightboxIndex(idx)}
+              aria-label={`View ${t.projectTitle || enTranslations.projectTitle} image ${idx + 1} fullscreen`}
+              className="group relative block w-full text-left bg-zinc-900 border border-white/10 hover:border-white/30 overflow-hidden shadow-2xl cursor-zoom-in transition"
+            >
               <Image
                 src={imgSrc}
                 alt={projectImages.length > 1 ? `${enTranslations.projectTitle} ${idx + 1}` : enTranslations.projectTitle}
                 width={1600}
                 height={900}
-                className="w-full h-auto block hover:scale-[1.02] transition duration-700 ease-in-out"
+                className="w-full h-auto block group-hover:scale-[1.02] transition duration-700 ease-in-out"
               />
-            </div>
+              <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-black/60 backdrop-blur-sm border border-white/15 text-[11px] tracking-wider uppercase text-zinc-200 opacity-80 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M21 21l-4.35-4.35" />
+                  <path d="M11 8v6M8 11h6" />
+                </svg>
+                <span className="hidden sm:inline">Zoom</span>
+              </span>
+            </button>
           </FadeIn>
         ))}
       </section>
@@ -126,6 +141,16 @@ export default function ProjectClient({ id, category }: { id: string, category: 
           </Link>
         </FadeIn>
       </section>
+
+      {lightboxIndex !== null && (
+        <ImageLightbox
+          key={lightboxIndex}
+          images={projectImages}
+          initialIndex={lightboxIndex}
+          title={t.projectTitle || enTranslations.projectTitle}
+          onClose={() => setLightboxIndex(null)}
+        />
+      )}
     </>
   );
 }
