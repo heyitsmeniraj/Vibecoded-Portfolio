@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { isVideoSrc } from '@/lib/media';
 
 interface ImageLightboxProps {
   images: string[];
@@ -137,6 +138,7 @@ export default function ImageLightbox({
     if (!stage) return;
 
     const handleWheel = (e: WheelEvent) => {
+      if (isVideoSrc(images[currentIndex] || images[0] || '')) return;
       e.preventDefault();
       const rect = stage.getBoundingClientRect();
       const pointX = e.clientX - (rect.left + rect.width / 2);
@@ -157,7 +159,7 @@ export default function ImageLightbox({
 
     stage.addEventListener('wheel', handleWheel, { passive: false });
     return () => stage.removeEventListener('wheel', handleWheel);
-  }, [applyTransform]);
+  }, [applyTransform, currentIndex, images]);
 
   if (images.length === 0) return null;
 
@@ -364,6 +366,7 @@ export default function ImageLightbox({
   };
 
   const activeSrc = images[currentIndex] || images[0];
+  const isVideo = isVideoSrc(activeSrc);
 
   return (
     <div
@@ -386,40 +389,44 @@ export default function ImageLightbox({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => applyTransform(scaleRef.current - 0.5, offsetRef.current)}
-            disabled={scale <= MIN_SCALE}
-            aria-label="Zoom out"
-            className="w-10 h-10 flex items-center justify-center border border-white/15 bg-zinc-900/80 text-white hover:bg-white hover:text-black disabled:opacity-35 disabled:hover:bg-zinc-900/80 disabled:hover:text-white transition text-base"
-          >
-            −
-          </button>
+          {!isVideo && (
+            <>
+              <button
+                type="button"
+                onClick={() => applyTransform(scaleRef.current - 0.5, offsetRef.current)}
+                disabled={scale <= MIN_SCALE}
+                aria-label="Zoom out"
+                className="w-10 h-10 flex items-center justify-center border border-white/15 bg-zinc-900/80 text-white hover:bg-white hover:text-black disabled:opacity-35 disabled:hover:bg-zinc-900/80 disabled:hover:text-white transition text-base"
+              >
+                −
+              </button>
 
-          {scale > 1.05 ? (
-            <button
-              type="button"
-              onClick={resetZoom}
-              aria-label="Reset zoom"
-              className="h-10 px-3 flex items-center justify-center border border-white/15 bg-zinc-900/80 text-xs tracking-wider text-zinc-200 hover:bg-white hover:text-black transition"
-            >
-              {Math.round(scale * 100)}%
-            </button>
-          ) : (
-            <span className="h-10 px-2.5 flex items-center justify-center text-xs tracking-wider text-zinc-500">
-              100%
-            </span>
+              {scale > 1.05 ? (
+                <button
+                  type="button"
+                  onClick={resetZoom}
+                  aria-label="Reset zoom"
+                  className="h-10 px-3 flex items-center justify-center border border-white/15 bg-zinc-900/80 text-xs tracking-wider text-zinc-200 hover:bg-white hover:text-black transition"
+                >
+                  {Math.round(scale * 100)}%
+                </button>
+              ) : (
+                <span className="h-10 px-2.5 flex items-center justify-center text-xs tracking-wider text-zinc-500">
+                  100%
+                </span>
+              )}
+
+              <button
+                type="button"
+                onClick={() => applyTransform(scaleRef.current + 0.5, offsetRef.current)}
+                disabled={scale >= MAX_SCALE}
+                aria-label="Zoom in"
+                className="w-10 h-10 flex items-center justify-center border border-white/15 bg-zinc-900/80 text-white hover:bg-white hover:text-black disabled:opacity-35 disabled:hover:bg-zinc-900/80 disabled:hover:text-white transition text-base"
+              >
+                +
+              </button>
+            </>
           )}
-
-          <button
-            type="button"
-            onClick={() => applyTransform(scaleRef.current + 0.5, offsetRef.current)}
-            disabled={scale >= MAX_SCALE}
-            aria-label="Zoom in"
-            className="w-10 h-10 flex items-center justify-center border border-white/15 bg-zinc-900/80 text-white hover:bg-white hover:text-black disabled:opacity-35 disabled:hover:bg-zinc-900/80 disabled:hover:text-white transition text-base"
-          >
-            +
-          </button>
 
           <button
             type="button"
@@ -432,40 +439,69 @@ export default function ImageLightbox({
         </div>
       </div>
 
-      {/* Interactive Image Stage */}
+      {/* Interactive Media Stage */}
       <div
         ref={stageRef}
         className="relative flex-1 overflow-hidden flex items-center justify-center touch-none"
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-        onTouchCancel={handleTouchEnd}
-        onMouseDown={handleMouseDown}
+        onTouchStart={(e) => {
+          if (isVideo) return;
+          handleTouchStart(e);
+        }}
+        onTouchMove={(e) => {
+          if (isVideo) return;
+          handleTouchMove(e);
+        }}
+        onTouchEnd={(e) => {
+          if (isVideo) return;
+          handleTouchEnd(e);
+        }}
+        onTouchCancel={(e) => {
+          if (isVideo) return;
+          handleTouchEnd(e);
+        }}
+        onMouseDown={(e) => {
+          if (isVideo) return;
+          handleMouseDown(e);
+        }}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}
-        onDoubleClick={(e) => toggleZoomAtPoint(e.clientX, e.clientY)}
+        onDoubleClick={(e) => {
+          if (isVideo) return;
+          toggleZoomAtPoint(e.clientX, e.clientY);
+        }}
         onClick={(e) => {
-          // Tap outside the image when not zoomed closes the lightbox
+          // Tap outside the media when not zoomed closes the lightbox
           if (e.target === stageRef.current && scaleRef.current <= 1.01) {
             onClose();
           }
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          ref={imgRef}
-          src={activeSrc}
-          alt={images.length > 1 ? `${title} ${currentIndex + 1}` : title}
-          draggable={false}
-          style={{
-            transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${scale})`,
-            transition: isGesturing ? 'none' : 'transform 180ms cubic-bezier(0.22, 1, 0.36, 1)',
-          }}
-          className={`max-w-full max-h-full w-auto h-auto object-contain select-none ${
-            scale > 1.01 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'
-          }`}
-        />
+        {isVideo ? (
+          <video
+            key={activeSrc}
+            src={activeSrc}
+            controls
+            playsInline
+            autoPlay
+            className="max-w-full max-h-full w-auto h-auto object-contain"
+          />
+        ) : (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            ref={imgRef}
+            src={activeSrc}
+            alt={images.length > 1 ? `${title} ${currentIndex + 1}` : title}
+            draggable={false}
+            style={{
+              transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${scale})`,
+              transition: isGesturing ? 'none' : 'transform 180ms cubic-bezier(0.22, 1, 0.36, 1)',
+            }}
+            className={`max-w-full max-h-full w-auto h-auto object-contain select-none ${
+              scale > 1.01 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'
+            }`}
+          />
+        )}
 
         {/* Prev / Next Navigation Buttons */}
         {images.length > 1 && scale <= 1.05 && (
@@ -498,9 +534,13 @@ export default function ImageLightbox({
 
       {/* Subtle Bottom Hint */}
       <div className="relative z-20 py-2.5 px-4 text-center text-[11px] tracking-widest uppercase text-zinc-500 border-t border-white/5 bg-black/60">
-        {images.length > 1
-          ? 'Pinch or double-tap to zoom • Swipe or arrows to switch'
-          : 'Pinch or double-tap to zoom • Tap outside to close'}
+        {isVideo
+          ? images.length > 1
+            ? 'Use arrows to switch • Tap outside to close'
+            : 'Tap outside to close'
+          : images.length > 1
+            ? 'Pinch or double-tap to zoom • Swipe or arrows to switch'
+            : 'Pinch or double-tap to zoom • Tap outside to close'}
       </div>
     </div>
   );

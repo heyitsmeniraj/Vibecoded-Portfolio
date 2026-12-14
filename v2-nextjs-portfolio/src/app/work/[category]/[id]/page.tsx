@@ -1,5 +1,5 @@
 import ProjectClient from './ProjectClient';
-import projectsData from '@/data/projects.json';
+import projectsData from '@/data/projects';
 
 export const dynamicParams = false;
 

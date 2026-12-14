@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import FadeIn from '@/components/FadeIn';
-import defaultProjectsData from '@/data/projects.json';
+import defaultProjectsData from '@/data/projects';
 
 export default function CategoryClient({ category }: { category: string }) {
   const { lang } = useLanguage();

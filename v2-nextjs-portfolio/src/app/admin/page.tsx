@@ -3,34 +3,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import defaultProjectsData from '@/data/projects.json';
+import defaultProjectsData, { Project } from '@/data/projects';
 import defaultPagesData from '@/data/pages.json';
-
-interface Project {
-  id: string;
-  category: string;
-  image: string;
-  images?: string[];
-  nextProjectLink: string;
-  translations: {
-    en: {
-      projectTitle: string;
-      projectDesc: string;
-      softwareTitle: string;
-      softwareList: string;
-      nextTitle: string;
-      nextProject: string;
-    };
-    jp: {
-      projectTitle: string;
-      projectDesc: string;
-      softwareTitle: string;
-      softwareList: string;
-      nextTitle: string;
-      nextProject: string;
-    };
-  };
-}
 
 interface CustomPage {
   slug: string;
