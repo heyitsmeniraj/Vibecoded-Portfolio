@@ -1,5 +1,42 @@
 [
   {
+    "id": "av3",
+    "category": "architectural-visualization",
+    "image": "/assets/archviz renders/ad3/2F_2BHK_LDK_141226.png",
+    "images": [
+      "/assets/archviz renders/ad3/2F_2BHK_LDK_141226.png",
+      "/assets/archviz renders/ad3/1RK_BATH_141226.png",
+      "/assets/archviz renders/ad3/1RK_Bedroom_141226.png",
+      "/assets/archviz renders/ad3/2F_2BHK_BATH_141226.png",
+      "/assets/archviz renders/ad3/2F_2BHK_BED_141226.png",
+      "/assets/archviz renders/ad3/2F_2BHK_MBATH_141226.png",
+      "/assets/archviz renders/ad3/2F_2BHK_MBED141226.png",
+      "/assets/archviz renders/ad3/FF_corridor_141226.png",
+      "/assets/archviz renders/ad3/FF_ICU_141226.png",
+      "/assets/archviz renders/ad3/FF_M_genward_141226.png",
+      "/assets/archviz renders/ad3/FF_preop_141226.png"
+    ],
+    "nextProjectLink": "/work/architectural-visualization",
+    "translations": {
+      "en": {
+        "projectTitle": "Architectural Visualization for a hospital interior",
+        "projectDesc": "Hopspital interior renders for a hospital with residential space for doctors and residents.",
+        "softwareTitle": "SOFTWARE & TOOLS",
+        "softwareList": "Blender  •  Affinity  •  Higgsfield.ai",
+        "nextTitle": "YOU MAY ALSO LIKE",
+        "nextProject": "Product Visualization →"
+      },
+      "jp": {
+        "projectTitle": "病院インテリアの建築ビジュアライゼーション",
+        "projectDesc": "医師および研修医向けの居住空間を備えた病院のインテリアレンダリング。",
+        "softwareTitle": "使用ソフトウェア・ツール",
+        "softwareList": "Blender  •  Affinity  •  Higgsfield.ai",
+        "nextTitle": "こちらもおすすめ",
+        "nextProject": "製品ビジュアライゼーション →"
+      }
+    }
+  },
+  {
     "id": "av2",
     "category": "architectural-visualization",
     "image": "/assets/archviz renders/ad2/Office.png",
